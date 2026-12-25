@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232563eb%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-family=%27Arial,sans-serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3E%D8%AA%3C/text%3E%3C/svg%3E" />
   <title>منصة مراجعة وامتحان محاسبة التكاليف</title>
   
   <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: light)" />
@@ -74,11 +75,12 @@
     button { background: transparent; border: 0; padding: 0; }
     table { border-collapse: collapse; }
     /* Utilities (exact subset used in markup) */
-    .hidden { display: none; }
     .block { display: block; }
     .inline-block { display: inline-block; }
     .flex { display: flex; }
     .grid { display: grid; }
+    .hidden { display: none; }
+    #modalRoot.hidden { display: none !important; }
     .flex-1 { flex: 1 1 0%; }
     .flex-col { flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
@@ -95,6 +97,7 @@
     .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-0\.5 { gap: 0.125rem; }
     .gap-1 { gap: 0.25rem; }
     .gap-1\.5 { gap: 0.375rem; }
     .gap-2 { gap: 0.5rem; }
@@ -249,6 +252,7 @@
       .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:gap-1 { gap: 0.25rem; }
       .sm\:gap-1\.5 { gap: 0.375rem; }
       .sm\:w-24 { width: 6rem; }
       .sm\:h-24 { height: 6rem; }
@@ -447,12 +451,12 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav id="mainNav" class="flex items-center gap-1 overflow-x-auto nav-scroll whitespace-nowrap -mb-px" aria-label="التنقل الرئيسي">
-        <button data-view="home" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الرئيسية</button>
-        <button data-view="study" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">المراجعة والبنك</button>
-        <button data-view="flashcards" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">بطاقات سريعة</button>
-        <button data-view="exam" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الامتحان</button>
-        <button data-view="summary" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">ملخص القوانين</button>
+      <nav id="mainNav" class="flex items-center justify-between sm:justify-start gap-0.5 sm:gap-1 overflow-x-auto nav-scroll whitespace-nowrap -mb-px" aria-label="التنقل الرئيسي">
+        <button data-view="home" class="tab-btn px-2.5 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الرئيسية</button>
+        <button data-view="study" class="tab-btn px-2.5 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">البنك والمراجعة</button>
+        <button data-view="flashcards" class="tab-btn px-2.5 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">بطاقات سريعة</button>
+        <button data-view="exam" class="tab-btn px-2.5 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الامتحان</button>
+        <button data-view="summary" class="tab-btn px-2.5 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">ملخص القوانين</button>
       </nav>
     </div>
   </header>
