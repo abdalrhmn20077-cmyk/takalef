@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة مراجعة وامتحان محاسبة التكاليف</title>
+  
+  <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    :root {
+      --background: #f6f7fb;
+      --content: #ffffff;
+      --card: #ffffff;
+      --border: #dfe3ec;
+      --card-border: #ebedf3;
+      --foreground: #0f172a;
+      --muted-foreground: #5b6475;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #131c31;
+        --border: #263248;
+        --card-border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #22d3ee;
+        --chart-3: #a78bfa;
+        --chart-4: #fb923c;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #131c31;
+      --border: #263248;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+    }
+    /* Minimal reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-size: 14px; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; }
+    table { border-collapse: collapse; }
+    /* Utilities (exact subset used in markup) */
+    .hidden { display: none; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--card-border); }
+    .divide-\[var\(--card-border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--card-border); }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .top-0 { top: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .inset-0 { inset: 0; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-7 { width: 1.75rem; }
+    .w-9 { width: 2.25rem; }
+    .w-20 { width: 5rem; }
+    .w-28 { width: 7rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[160px\] { min-width: 160px; }
+    .min-w-\[460px\] { min-width: 460px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-7 { height: 1.75rem; }
+    .h-9 { height: 2.25rem; }
+    .h-20 { height: 5rem; }
+    .h-28 { height: 7rem; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .-mb-px { margin-bottom: -1px; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.65; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .opacity-80 { opacity: 0.8; }
+    .underline { text-decoration: underline; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12), 0 4px 6px -4px rgba(0,0,0,0.1); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.16), 0 8px 10px -6px rgba(0,0,0,0.1); }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.15s ease; }
+    .duration-300 { transition-duration: 0.3s; }
+    .border-collapse { border-collapse: collapse; }
+    @media (min-width: 640px) {
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:flex-col { flex-direction: column; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-start { justify-content: flex-start; }
+      .sm\:self-center { align-self: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:w-24 { width: 6rem; }
+      .sm\:h-24 { height: 6rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-right { text-align: right; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      padding: 0.08rem 0.35rem;
+      border-radius: 0.375rem;
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+    }
+    .soft-primary {
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .soft-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    }
+    .soft-error {
+      background: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+    .soft-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+    }
+    .soft-muted {
+      background: color-mix(in srgb, var(--foreground) 6%, transparent);
+      color: var(--muted-foreground);
+      border-color: var(--card-border);
+    }
+    .card-surface {
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .card-subtle {
+      background: color-mix(in srgb, var(--card) 70%, var(--background));
+      border: 1px solid var(--card-border);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--foreground) 6%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 26%, transparent);
+    }
+    .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+    .option-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+      background: color-mix(in srgb, var(--primary) 5%, var(--card));
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.995); }
+    .option-selected {
+      border-color: var(--primary) !important;
+      background: color-mix(in srgb, var(--primary) 12%, var(--card)) !important;
+    }
+    .option-correct {
+      border-color: var(--success) !important;
+      background: color-mix(in srgb, var(--success) 13%, var(--card)) !important;
+    }
+    .option-wrong {
+      border-color: var(--error) !important;
+      background: color-mix(in srgb, var(--error) 12%, var(--card)) !important;
+    }
+    .tab-btn {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-scroll { scrollbar-width: none; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .score-ring {
+      --pct: 0;
+      --ring-color: var(--primary);
+      background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), color-mix(in srgb, var(--foreground) 10%, transparent) 0);
+    }
+    .score-ring-inner {
+      background: var(--card);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .flashcard-body {
+      min-height: 250px;
+    }
+    @media (max-width: 639px) {
+      .flashcard-body { min-height: 210px; }
+    }
+    input[type="text"], input[type="number"], select {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+    .pulse-warn {
+      animation: pulseWarn 1.2s ease-in-out infinite;
+    }
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen antialiased">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)]" style="background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(8px);">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <button id="brandBtn" class="flex items-center gap-2.5 text-right min-w-0 cursor-pointer" title="العودة للرئيسية">
+          <span class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm" style="background: var(--primary); color: var(--primary-foreground);">ت</span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">محاسبة التكاليف</h1>
+            <p class="text-xs text-[var(--muted-foreground)] leading-tight truncate">بنك الأسئلة الكامل · 84 سؤالاً</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="quickWrongBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border soft-error cursor-pointer">
+            <span>الأخطاء</span>
+            <span id="headerWrongCount" class="font-bold tabular-nums">0</span>
+          </button>
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border soft-primary text-xs font-semibold tabular-nums" title="نسبة الأسئلة التي أتقنتها">
+            <span>الإتقان</span>
+            <span id="headerMasteryPct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav id="mainNav" class="flex items-center gap-1 overflow-x-auto nav-scroll whitespace-nowrap -mb-px" aria-label="التنقل الرئيسي">
+        <button data-view="home" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الرئيسية</button>
+        <button data-view="study" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">المراجعة والبنك</button>
+        <button data-view="flashcards" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">بطاقات سريعة</button>
+        <button data-view="exam" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">الامتحان</button>
+        <button data-view="summary" class="tab-btn px-3 sm:px-4 py-2 text-xs sm:text-sm cursor-pointer">ملخص القوانين</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-14"></main>
+
+  <!-- Modal Container -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: color-mix(in srgb, #000 50%, transparent); backdrop-filter: blur(2px);"></div>
+
+  <!-- Toast Container -->
+  <div id="toastRoot" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <script>
+    // =========================================================================
+    // DATA: 84 Questions transcribed & verified from اسئلة_تكاليف-x7vw5b.pdf
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 'concept',
+        title: 'مفهوم وأهداف محاسبة التكاليف',
+        shortTitle: 'مفهوم وأهداف التكاليف',
+        desc: 'الفرق بين المحاسبة المالية ومحاسبة التكاليف، الخصائص، وحدات القياس، والأهداف.',
+        accent: 'var(--chart-1)'
+      },
+      {
+        id: 'highlow',
+        title: 'طريقة الحد الأعلى والحد الأدنى',
+        shortTitle: 'الحد الأعلى والأدنى',
+        desc: 'فصل التكاليف المختلطة، معادلة الخط المستقيم، معدل التغير، ومسائل حسابية.',
+        accent: 'var(--chart-2)'
+      },
+      {
+        id: 'absorption',
+        title: 'النظرية الإجمالية (الشاملة)',
+        shortTitle: 'النظرية الإجمالية',
+        desc: 'التكلفة الأولية، تكلفة التحويل، قائمة التكاليف الشاملة، ومجمل الربح.',
+        accent: 'var(--chart-3)'
+      },
+      {
+        id: 'variable',
+        title: 'النظرية المتغيرة',
+        shortTitle: 'النظرية المتغيرة',
+        desc: 'هامش المساهمة، تقييم المخزون، تكاليف الفترة، ومقارنة صافي الربح.',
+        accent: 'var(--chart-4)'
+      }
+    ];
+
+    const QUESTIONS = [
+      // -------------------- SECTION 1: TRUE / FALSE (40) --------------------
+      // Topic: concept (1..8)
+      { id: 'tf-1', origNum: 1, type: 'tf', topic: 'concept', text: 'توفر محاسبة التكاليف بيانات تقديرية ومستقبلية لمساعدة الإدارة في التخطيط واتخاذ القرارات.', answer: true, explanation: 'صحيح، تهتم محاسبة التكاليف بالبيانات التاريخية والتقديرية المستقبلية لدعم الإدارة في التخطيط والرقابة واتخاذ القرارات.' },
+      { id: 'tf-2', origNum: 2, type: 'tf', topic: 'concept', text: 'المحاسبة المالية تُعد قوائمها المالية عن الشركة ككل، بينما تُعد محاسبة التكاليف تقارير تفصيلية على مستوى الأقسام والمنتجات.', answer: true, explanation: 'صحيح، القوائم المالية تُظهر نتائج المنشأة كوحدة واحدة، بينما توفر تقارير التكاليف تفاصيل لكل قسم ونشاط ومنتج.' },
+      { id: 'tf-3', origNum: 3, type: 'tf', topic: 'concept', text: 'محاسبة التكاليف إلزامية بقوة القانون لكافة الشركات دون استثناء.', answer: false, explanation: 'خطأ، هي أداة اختيارية تنشئها الشركة حسب حاجتها الإدارية.' },
+      { id: 'tf-4', origNum: 4, type: 'tf', topic: 'concept', text: 'تعبر المحاسبة المالية عن البيانات بوحدات نقود ووحدات عينية، بينما تقتصر محاسبة التكاليف على وحدات النقود فقط.', answer: false, explanation: 'خطأ، العكس هو الصحيح؛ فمحاسبة التكاليف تدمج بين الوحدات النقدية والعينية (الكمية).' },
+      { id: 'tf-5', origNum: 5, type: 'tf', topic: 'concept', text: 'محاسبة التكاليف تُمثل جزءاً لا يتجزأ من نظام المعلومات المحاسبي الكلي للمنشأة.', answer: true, explanation: 'صحيح، تعمل محاسبة التكاليف كنظام فرعي متكامل مع المحاسبة المالية ضمن نظام المعلومات المحاسبي الكلي.' },
+      { id: 'tf-6', origNum: 6, type: 'tf', topic: 'concept', text: 'تُقدم المحاسبة المالية إجابات تفصيلية عن تكلفة إنتاج وحدة واحدة من منتج معين.', answer: false, explanation: 'خطأ، هذا دور محاسبة التكاليف وليس المحاسبة المالية.' },
+      { id: 'tf-7', origNum: 7, type: 'tf', topic: 'concept', text: 'المعلومات الناتجة عن محاسبة التكاليف يتم نشرها للرأي العام والمستثمرين.', answer: false, explanation: 'خطأ، تُعتبر معلومات سرية خاصة بالإدارة الداخلية للمنشأة.' },
+      { id: 'tf-8', origNum: 8, type: 'tf', topic: 'concept', text: 'محاسبة التكاليف نشأت لتسد القصور في المحاسبة المالية في مجال الرقابة وتحديد تكلفة المنتجات.', answer: true, explanation: 'صحيح، تركز المحاسبة المالية على الإفصاح الخارجي الإجمالي، فجاءت محاسبة التكاليف لقياس تكلفة الوحدة وإحكام الرقابة الداخلية.' },
+
+      // Topic: highlow (12, 14..24)
+      { id: 'tf-12', origNum: 12, type: 'tf', topic: 'highlow', text: 'تعتمد طريقة الحد الأعلى والحد الأدنى على أعلى وأدنى حجم نشاط لفصل التكاليف المتغيرة عن الثابتة.', answer: true, explanation: 'صحيح، يُختار المستويان بناءً على أعلى وأدنى حجم نشاط ثم يُفصل الجزء المتغير عن الثابت.' },
+      { id: 'tf-14', origNum: 14, type: 'tf', topic: 'highlow', text: 'معدل التغير (التكلفة المتغيرة للوحدة) يساوي `(التكلفة عند أعلى نشاط − التكلفة عند أدنى نشاط) ÷ (أعلى حجم نشاط − أدنى حجم نشاط)`.', answer: true, explanation: 'صحيح، هذا هو القانون الأساسي لحساب التكلفة المتغيرة للوحدة (ب) في طريقة الحد الأعلى والأدنى.' },
+      { id: 'tf-15', origNum: 15, type: 'tf', topic: 'highlow', text: 'في معادلة الخط المستقيم للتكاليف `ص = أ + ب س`، يمثل الرمز (أ) إجمالي التكاليف المتغيرة.', answer: false, explanation: 'خطأ، الرمز (أ) يمثل إجمالي التكاليف الثابتة، أما الجزء المتغير فهو `(ب × س)`.' },
+      { id: 'tf-16', origNum: 16, type: 'tf', topic: 'highlow', text: 'يمثل الرمز (ب) في المعادلة السابقة التكلفة المتغيرة للوحدة الواحدة.', answer: true, explanation: 'صحيح، `(ب)` هو ميل الخط المستقيم أو معدل التغير (التكلفة المتغيرة للوحدة).' },
+      { id: 'tf-17', origNum: 17, type: 'tf', topic: 'highlow', text: 'يتم حساب إجمالي التكلفة الثابتة بطرح إجمالي التكلفة المتغيرة من إجمالي التكلفة عند أي من مستويي النشاط (الأعلى أو الأدنى).', answer: true, explanation: 'صحيح، `أ = ص − (ب × س)` عند الحد الأعلى أو الحد الأدنى يعطي نفس الناتج.' },
+      { id: 'tf-18', origNum: 18, type: 'tf', topic: 'highlow', text: 'طريقة الحد الأعلى والحد الأدنى تفترض وجود علاقة خطية بين التكلفة وحجم النشاط.', answer: true, explanation: 'صحيح، إذ تمثل العلاقة بمعادلة الخط المستقيم `ص = أ + ب س`.' },
+      { id: 'tf-19', origNum: 19, type: 'tf', topic: 'highlow', text: 'إذا كانت التكلفة عند حجم 1,000 وحدة هي 5,000 جنيه، وعند حجم 2,000 وحدة هي 8,000 جنيه، فإن التكلفة المتغيرة للوحدة هي 3 جنيهات.', answer: true, explanation: 'صحيح، طريقة الحساب: `(8,000 − 5,000) ÷ (2,000 − 1,000) = 3,000 ÷ 1,000 = 3` جنيهات/وحدة.' },
+      { id: 'tf-20', origNum: 20, type: 'tf', topic: 'highlow', text: 'التكلفة الثابتة تتغير في إجماليها بتغير حجم النشاط وفق هذه الطريقة.', answer: false, explanation: 'خطأ، التكلفة الثابتة تظل ثابتة في مجموعها ضمن النطاق الملائم للنشاط.' },
+      { id: 'tf-21', origNum: 21, type: 'tf', topic: 'highlow', text: 'يتم اختيار النقطتين العليا والدنيا استناداً إلى أعلى وأدنى رقم في التكاليف فقط بغض النظر عن حجم النشاط.', answer: false, explanation: 'خطأ، يتم الاختيار بناءً على أعلى وأدنى "حجم نشاط" وليس أعلى وأدنى تكلفة.' },
+      { id: 'tf-22', origNum: 22, type: 'tf', topic: 'highlow', text: 'تعتبر طريقة الحد الأعلى والحد الأدنى أدق الطرق الإحصائية بفصل التكاليف.', answer: false, explanation: 'خطأ، هي من أبسط الطرق ولكنها أقل دقة مقارنة بطريقة انحدار المربعات الصغرى لأنها تتجاهل البيانات الواقعة بين الحدين.' },
+      { id: 'tf-23', origNum: 23, type: 'tf', topic: 'highlow', text: 'إذا كانت التكلفة الثابتة 2,000 جنيه والتكلفة المتغيرة للوحدة 4 جنيهات، فإن إجمالي التكلفة عند إنتاج 500 وحدة هو 4,000 جنيه.', answer: true, explanation: 'صحيح، طريقة الحساب: `2,000 + (4 × 500) = 2,000 + 2,000 = 4,000` جنيه.' },
+      { id: 'tf-24', origNum: 24, type: 'tf', topic: 'highlow', text: 'الحد الأدنى للنشاط يجب ألا يساوي الصفر عند تطبيق معادلة فصل التكاليف في هذه الطريقة.', answer: true, explanation: 'صحيح (وفق نص بنك الأسئلة)، لا يُعتمد نشاط صفري كنقطة دنيا طبيعية في تطبيق معادلة فصل التكاليف المختلطة.' },
+
+      // Topic: absorption (26..35)
+      { id: 'tf-26', origNum: 26, type: 'tf', topic: 'absorption', text: 'تعتمد طريقة التكاليف الشاملة على تحميل الإنتاج بكافة عناصر التكاليف الصناعية (المباشرة وغير المباشرة، المتغيرة والثابتة).', answer: true, explanation: 'صحيح، في النظرية الإجمالية (الشاملة) تتحمل الوحدات المنتجة بجميع التكاليف الصناعية دون استثناء.' },
+      { id: 'tf-27', origNum: 27, type: 'tf', topic: 'absorption', text: 'وفقاً للنظرية الإجمالية، تُعتبر التكاليف الصناعية الثابتة تكاليف فترة (مرحلية).', answer: false, explanation: 'خطأ، في النظرية الإجمالية تُعامل كتكاليف منتج وتُحمل على الوحدات المنتجة.' },
+      { id: 'tf-28', origNum: 28, type: 'tf', topic: 'absorption', text: 'تتضمن التكلفة الأولية عناصر التكاليف المباشرة (مواد مباشرة + أجور مباشرة).', answer: true, explanation: 'صحيح، `التكلفة الأولية = المواد المباشرة + الأجور المباشرة`.' },
+      { id: 'tf-29', origNum: 29, type: 'tf', topic: 'absorption', text: 'تكلفة التحويل تتكون من الأجور المباشرة والتكاليف الصناعية غير المباشرة.', answer: true, explanation: 'صحيح، `تكلفة التحويل (التحوير) = الأجور المباشرة + ت.ص.غ.م`.' },
+      { id: 'tf-30', origNum: 30, type: 'tf', topic: 'absorption', text: 'مخزون إنتاج تحت التشغيل آخر المدة يُضاف إلى إجمالي تكلفة الإنتاج للوصول إلى تكلفة الإنتاج التام.', answer: false, explanation: 'خطأ، مخزون تحت التشغيل آخر المدة يُخصم ولا يُضاف (بينما تحت التشغيل أول المدة هو الذي يُضاف).' },
+      { id: 'tf-31', origNum: 31, type: 'tf', topic: 'absorption', text: 'مجمل الربح في قائمة الدخل طبقاً للطريقة الإجمالية يساوي: إيراد المبيعات − تكلفة المبيعات الصناعية.', answer: true, explanation: 'صحيح، ثم تُطرح التكاليف التسويقية والإدارية للوصول إلى صافي الربح التشغيلي.' },
+      { id: 'tf-32', origNum: 32, type: 'tf', topic: 'absorption', text: 'تقييم مخزون آخر المدة من الإنتاج التام بالطريقة الشاملة يكون أعلى منه في الطريقة المتغيرة.', answer: true, explanation: 'صحيح، لأن الشاملة تُضمّن نصيب المخزون من التكاليف الصناعية الثابتة، بينما تقتصر المتغيرة على التكاليف الصناعية المتغيرة.' },
+      { id: 'tf-33', origNum: 33, type: 'tf', topic: 'absorption', text: 'التكاليف التسويقية الثابتة والمتغيرة تُطرح للوصول إلى صافي الربح التشغيلي.', answer: true, explanation: 'صحيح، في قائمة الدخل الشاملة تُطرح التكاليف التسويقية (والإدارية) بعد مجمل الربح للوصول إلى صافي الربح التشغيلي.' },
+      { id: 'tf-34', origNum: 34, type: 'tf', topic: 'absorption', text: 'تُحسب تكلفة البضاعة المتاحة للبيع بجمع تكلفة الإنتاج التام خلال الفترة مع مخزون إنتاج تام أول المدة.', answer: true, explanation: 'صحيح، `المتاحة للبيع = تام أول المدة + التام خلال الفترة`.' },
+      { id: 'tf-35', origNum: 35, type: 'tf', topic: 'absorption', text: 'إذا زاد حجم الإنتاج عن حجم المبيعات، فإن صافي الربح طبقاً للطريقة الإجمالية يكون أكبر منه طبقاً للطريقة المتغيرة.', answer: true, explanation: 'صحيح، لأن جزءاً من التكاليف الصناعية الثابتة يُؤجل ضمن مخزون آخر المدة في الطريقة الإجمالية.' },
+
+      // Topic: variable (39..48)
+      { id: 'tf-39', origNum: 39, type: 'tf', topic: 'variable', text: 'التكاليف الصناعية غير المباشرة الثابتة تُعامل في النظرية المتغيرة كتكاليف زمنية (فترة) تُخصم بالكامل من هامش المساهمة.', answer: true, explanation: 'صحيح، لا تُحمل على تكلفة الوحدة ولا تدخل في تقييم المخزون، بل تُخصم دفعة واحدة من هامش المساهمة.' },
+      { id: 'tf-40', origNum: 40, type: 'tf', topic: 'variable', text: 'هامش المساهمة (ربح الحد) يساوي: إيراد المبيعات − إجمالي التكاليف المتغيرة (صناعية وتسويقية).', answer: true, explanation: 'صحيح، يشمل خصم كل من التكاليف الصناعية المتغيرة والتكاليف التسويقية المتغيرة.' },
+      { id: 'tf-41', origNum: 41, type: 'tf', topic: 'variable', text: 'في قائمة التكاليف المتغيرة، يُقوّم مخزون الإنتاج التام وتحت التشغيل بالتكلفة المتغيرة فقط.', answer: true, explanation: 'صحيح، يستبعد تقييم المخزون أي تكاليف صناعية ثابتة.' },
+      { id: 'tf-42', origNum: 42, type: 'tf', topic: 'variable', text: 'التكاليف الثابتة تدخل في تقييم مخزون آخر المدة وفق الطريقة المتغيرة.', answer: false, explanation: 'خطأ، تُستبعد التكاليف الثابتة من تقييم المخزون وتُعتبر تكاليف فترة.' },
+      { id: 'tf-43', origNum: 43, type: 'tf', topic: 'variable', text: 'تُقبل قائمة التكاليف المتغيرة للتقارير المالية والضرائب الخارجية.', answer: false, explanation: 'خطأ، لا تُقبل بالمعايير الدولية للإفصاح الخارجي والأغراض الضريبية؛ فهي مخصصة للاستخدام الإداري الداخلي.' },
+      { id: 'tf-44', origNum: 44, type: 'tf', topic: 'variable', text: 'إذا تساوى حجم الإنتاج مع حجم المبيعات، يتساوى صافي الربح في كل من النظرية الإجمالية والنظرية المتغيرة.', answer: true, explanation: 'صحيح، لأنه لا يوجد تغير في المخزون (لا تأجيل ولا تحرير لتكاليف ثابتة).' },
+      { id: 'tf-45', origNum: 45, type: 'tf', topic: 'variable', text: 'إذا كان حجم المبيعات أكبر من حجم الإنتاج، يكون صافي الربح في الطريقة المتغيرة أعلى منه في الطريقة الإجمالية.', answer: true, explanation: 'صحيح، لأن السحب من مخزون أول المدة يُحمّل الفترة في الطريقة الإجمالية بتكاليف ثابتة إضافية من فترة سابقة.' },
+      { id: 'tf-46', origNum: 46, type: 'tf', topic: 'variable', text: 'نسبة هامش المساهمة تتغير بتغير حجم النشاط داخل النطاق الملائم.', answer: false, explanation: 'خطأ، تظل النسبة ثابتة للوحدة وللمجموع داخل النطاق الملائم لأن سعر البيع والتكلفة المتغيرة للوحدة ثابتان.' },
+      { id: 'tf-47', origNum: 47, type: 'tf', topic: 'variable', text: 'في النظرية المتغيرة، التكاليف التسويقية المتغيرة تدخل ضمن حساب هامش المساهمة.', answer: true, explanation: 'صحيح، تُطرح التكاليف الصناعية المتغيرة والتسويقية المتغيرة من إيراد المبيعات للوصول إلى هامش المساهمة.' },
+      { id: 'tf-48', origNum: 48, type: 'tf', topic: 'variable', text: 'تؤدي طريقة التكاليف المتغيرة إلى حجب أثر التغيرات في حجم المخزون على صافي الربح.', answer: true, explanation: 'صحيح (وفق نص بنك الأسئلة)، حيث يرتبط صافي الربح في الطريقة المتغيرة بحجم المبيعات فقط دون تأثره بتضخيم الإنتاج أو زيادة المخزون.' },
+
+      // -------------------- SECTION 2: MULTIPLE CHOICE (44) --------------------
+      // Topic: concept (51..60)
+      {
+        id: 'mcq-51', origNum: 51, type: 'mcq', topic: 'concept',
+        text: 'الهدف الرئيسي للمحاسبة المالية هو إعداد التقارير لـ:',
+        options: ['مديري الأقسام', 'أطراف خارجية (مستثمرين، بنوك، ضرائب)', 'المشرفين في المصنع', 'مهندسي الإنتاج'],
+        answer: 1,
+        explanation: 'تخدم المحاسبة المالية الأطراف الخارجية عبر قوائم مالية منشورة وفق معايير ملزمة.'
+      },
+      {
+        id: 'mcq-52', origNum: 52, type: 'mcq', topic: 'concept',
+        text: 'أحد أهداف محاسبة التكاليف الرئيسية هو:',
+        options: ['إعداد الميزانية العمومية ونشرها للبورصة', 'تحديد تكلفة الأنشطة والمنتجات والرقابة عليها', 'تحديد وعاء ضريبة الدخل النهائي فقط', 'نشر التقارير الصحفية للشركة'],
+        answer: 1,
+        explanation: 'الهدف الجوهري لمحاسبة التكاليف هو قياس التكلفة والرقابة عليها ودعم القرارات الإدارية.'
+      },
+      {
+        id: 'mcq-53', origNum: 53, type: 'mcq', topic: 'concept',
+        text: 'أي المحاسبات التالية غير مقيدة بقواعد ومعايير محاسبية قانونية وإلزامية؟',
+        options: ['المحاسبة المالية', 'محاسبة التكاليف', 'المحاسبة الضريبية', 'المحاسبة الحكومية'],
+        answer: 1,
+        explanation: 'محاسبة التكاليف اختيارية وداخلية، فتُصمم بحرية حسب احتياجات الإدارة.'
+      },
+      {
+        id: 'mcq-54', origNum: 54, type: 'mcq', topic: 'concept',
+        text: 'تقارير محاسبة التكاليف تُعد:',
+        options: ['سنوية فقط', 'حسب حاجة الإدارة وتوقيتها', 'ربع سنوية بشكل قانوني', 'مرة واحدة عند تصفية الشركة'],
+        answer: 1,
+        explanation: 'لا تلتزم تقارير التكاليف بموعد سنوي قانوني؛ بل تُعد يومياً أو أسبوعياً أو شهرياً حسب الحاجة.'
+      },
+      {
+        id: 'mcq-55', origNum: 55, type: 'mcq', topic: 'concept',
+        text: 'تستخدم محاسبة التكاليف وحدات قياس:',
+        options: ['مالية (نقدية) فقط', 'كمية (عينية) فقط', 'مالية وكمية معاً', 'لا تستخدم أرقاماً'],
+        answer: 2,
+        explanation: 'تدمج محاسبة التكاليف بين القياس النقدي (جنيه) والكمي (وحدات، ساعات، كجم).'
+      },
+      {
+        id: 'mcq-56', origNum: 56, type: 'mcq', topic: 'concept',
+        text: 'التركيز الزمني للمحاسبة المالية يكون نحو:',
+        options: ['المستقبل', 'الماضي', 'الحاضر والمستقبل', 'كل ما سبق'],
+        answer: 1,
+        explanation: 'تعتمد المحاسبة المالية على تسجيل الأحداث المالية الفعلية التي حدثت في الماضي (تاريخية).'
+      },
+      {
+        id: 'mcq-57', origNum: 57, type: 'mcq', topic: 'concept',
+        text: 'الجهة الأساسية المستفيدة من مخرجات محاسبة التكاليف هي:',
+        options: ['مصلحة الضرائب', 'إدارة الشركة الداخلية', 'المساهمون الخارجيون', 'مقرضو البنوك'],
+        answer: 1,
+        explanation: 'مخرجات محاسبة التكاليف سرية وموجهة أساساً للإدارة الداخلية لمساعدتها في الرقابة واتخاذ القرار.'
+      },
+      {
+        id: 'mcq-58', origNum: 58, type: 'mcq', topic: 'concept',
+        text: 'تشترك المحاسبة المالية ومحاسبة التكاليف في أنهما:',
+        options: ['يستثمران نفس البيانات الأولية عن الأحداث المالية', 'يُعدان تقارير خارجية مشتركة', 'يخضعان لنفس المعايير القانونية', 'يهتمان بالعموميات فقط'],
+        answer: 0,
+        explanation: 'يعتمد كل من النظامين على نفس البيانات الأولية (المستندات والأحداث المالية) مع اختلاف طرق التبويب والعرض.'
+      },
+      {
+        id: 'mcq-59', origNum: 59, type: 'mcq', topic: 'concept',
+        text: 'تُصنف التكاليف في المحاسبة المالية في قائمة الدخل حسب:',
+        options: ['طبيعتها ووظيفتها العامة (تكلفة المبيعات، مصاريف إدارية...)', 'سلوكها (متغير وثابت)', 'إمكانية تتبعها (مباشرة وغير مباشرة)', 'ملاءمتها للقرار'],
+        answer: 0,
+        explanation: 'قائمة الدخل المالية تصنف المصروفات حسب الوظيفة العامة والطبيعة، بخلاف التصنيفات الإدارية التفصيلية في التكاليف.'
+      },
+      {
+        id: 'mcq-60', origNum: 60, type: 'mcq', topic: 'concept',
+        text: 'محاسبة التكاليف تُعتبر أداة رئيسية لـ:',
+        options: ['التخطيط والرقابة واتخاذ القرار', 'تسديد المستحقات الضريبية فقط', 'إلغاء الحاجة للمحاسب المالي', 'توزيع أرباح الأسهم'],
+        answer: 0,
+        explanation: 'الوظائف الإدارية الأساسية التي تخدمها محاسبة التكاليف هي التخطيط والرقابة واتخاذ القرار.'
+      },
+
+      // Topic: highlow (64..76)
+      {
+        id: 'mcq-64', origNum: 64, type: 'mcq', topic: 'highlow',
+        text: 'تُستخدم طريقة الحد الأعلى والحد الأدنى في:',
+        options: ['حساب الإهلاك فقط', 'فصل التكاليف المختلطة إلى جزء ثابت وجزء متغير', 'تحديد سعر السهم', 'حساب الأجور المباشرة'],
+        answer: 1,
+        explanation: 'هدف الطريقة هو تحليل التكاليف المختلطة (شبه المتغيرة) لفصل شقها الثابت عن شقها المتغير.'
+      },
+      {
+        id: 'mcq-65', origNum: 65, type: 'mcq', topic: 'highlow',
+        text: 'إذا كان أعلى حجم نشاط 5,000 وحدة وتكلفته 25,000 جنيه، وأدنى نشاط 1,000 وحدة وتكلفته 9,000 جنيه، فإن التكلفة المتغيرة للوحدة تساوي:',
+        options: ['3 جنيهات', '4 جنيهات', '5 جنيهات', '2 جنيه'],
+        answer: 1,
+        explanation: 'طريقة الحساب: `(25,000 − 9,000) ÷ (5,000 − 1,000) = 16,000 ÷ 4,000 = 4` جنيهات.'
+      },
+      {
+        id: 'mcq-66', origNum: 66, type: 'mcq', topic: 'highlow',
+        text: 'بالاستناد إلى بيانات السؤال السابق (65)، فإن إجمالي التكلفة الثابتة يبلغ:',
+        options: ['5,000 جنيه', '9,000 جنيه', '4,000 جنيه', '1,000 جنيه'],
+        answer: 0,
+        explanation: 'طريقة الحساب: `25,000 − (5,000 × 4) = 25,000 − 20,000 = 5,000` جنيه (ويمكن التحقق عند الحد الأدنى: `9,000 − 1,000 × 4 = 5,000`).'
+      },
+      {
+        id: 'mcq-67', origNum: 67, type: 'mcq', topic: 'highlow',
+        text: 'بالاستناد لبيانات السؤالين (65 و66)، المعادلة الإجمالية لسلوك التكلفة هي:',
+        options: ['`Y = 4 + 5,000X`', '`Y = 5,000 + 4X`', '`Y = 9,000 + 4X`', '`Y = 25,000 + 5X`'],
+        answer: 1,
+        explanation: 'الصيغة العامة هي `Y = a + bX` حيث التكلفة الثابتة `a = 5,000` والمتغيرة للوحدة `b = 4`، إذن المعادلة هي `Y = 5,000 + 4X`.'
+      },
+      {
+        id: 'mcq-68', origNum: 68, type: 'mcq', topic: 'highlow',
+        text: 'بالاستناد إلى المعادلة `Y = 5,000 + 4X`، التكلفة المتوقعة لحجم نشاط 3,000 وحدة هي:',
+        options: ['12,000 جنيه', '17,000 جنيه', '20,000 جنيه', '15,000 جنيه'],
+        answer: 1,
+        explanation: 'طريقة الحساب: `5,000 + (4 × 3,000) = 5,000 + 12,000 = 17,000` جنيه.'
+      },
+      {
+        id: 'mcq-69', origNum: 69, type: 'mcq', topic: 'highlow',
+        text: 'المتغير المستقل في معادلة خط التكلفة `ص = أ + ب س` هو:',
+        options: ['ص (إجمالي التكلفة)', 'أ (التكلفة الثابتة)', 'س (حجم النشاط)', 'ب (معدل التغير)'],
+        answer: 2,
+        explanation: 'حجم النشاط `(س)` هو المتغير المستقل، بينما إجمالي التكلفة `(ص)` هو المتغير التابع.'
+      },
+      {
+        id: 'mcq-70', origNum: 70, type: 'mcq', topic: 'highlow',
+        text: 'عند اختيار المستويين الأعلى والأدنى يُعتمد على:',
+        options: ['أعلى وأدنى تكلفة في القائمة', 'أعلى وأدنى مستوى لنشاط المحرك (ساعات/وحدات)', 'المتوسط الحسابي للتكاليف', 'أول وآخر شهر في السنة دائماً'],
+        answer: 1,
+        explanation: 'المعيار الأساسي هو أعلى وأدنى حجم نشاط (المحرك) وليس أعلى وأدنى مبلغ تكلفة.'
+      },
+      {
+        id: 'mcq-71', origNum: 71, type: 'mcq', topic: 'highlow',
+        text: 'أهم عيوب طريقة الحد الأعلى والحد الأدنى هي:',
+        options: ['صعوبة تطبيقها', 'إهمال كافة المشاهدات والبيانات الواقعة بين الحدين', 'احتياجها لبرامج معقدة', 'عدم استخدامها لأي أرقام'],
+        answer: 1,
+        explanation: 'لأنها تعتمد على نقطتين فقط، فإنها تهمل بقية البيانات وقد تتأثر بالقيم الشاذة.'
+      },
+      {
+        id: 'mcq-72', origNum: 72, type: 'mcq', topic: 'highlow',
+        text: 'التكلفة المختلطة تتكون من:',
+        options: ['مواد مباشرة وأجور مباشرة', 'جزء ثابت وجزء متغير', 'تكاليف إدارية فقط', 'تكاليف غارقة ومتحملة'],
+        answer: 1,
+        explanation: 'تضم التكلفة المختلطة (مثل الصيانة أو الكهرباء) حداً أدنى ثابتاً + جزءاً يتغير مع حجم النشاط.'
+      },
+      {
+        id: 'mcq-73', origNum: 73, type: 'mcq', topic: 'highlow',
+        text: 'إذا كانت معادلة تكلفة الصيانة `Y = 1,200 + 3X` (حيث `X` ساعات تشغيل)، فإن التكلفة لـ `0` ساعة تشغيل هي:',
+        options: ['0 جنيه', '1,200 جنيه', '3,600 جنيه', '3 جنيهات'],
+        answer: 1,
+        explanation: 'التكلفة الثابتة تُدفع حتى لو كان النشاط صفراً: `1,200 + (3 × 0) = 1,200` جنيه.'
+      },
+      {
+        id: 'mcq-74', origNum: 74, type: 'mcq', topic: 'highlow',
+        text: 'التكلفة المتغيرة للوحدة الواحدة عند تغير حجم النشاط ضمن النطاق الملائم:',
+        options: ['تتغير طردياً', 'تتغير عكسياً', 'تظل ثابتة', 'تنخفض للصفر'],
+        answer: 2,
+        explanation: 'إجمالي التكلفة المتغيرة يتغير طردياً مع النشاط، لكن نصيب الوحدة الواحدة يظل ثابتاً.'
+      },
+      {
+        id: 'mcq-75', origNum: 75, type: 'mcq', topic: 'highlow',
+        text: 'إجمالي التكلفة المتغيرة عند تغير حجم النشاط:',
+        options: ['يظل ثابتاً', 'يتغير بنسبة نفس تغير حجم النشاط', 'يتغير بنسبة عكسية', 'لا يتأثر مطلقاً'],
+        answer: 1,
+        explanation: 'كلما زاد النشاط بنسبة معينة زاد إجمالي التكلفة المتغيرة بنفس النسبة (علاقة طردية).'
+      },
+      {
+        id: 'mcq-76', origNum: 76, type: 'mcq', topic: 'highlow',
+        text: 'إذا كان أعلى نشاط 800 ساعة وتكلفتها 6,400 جنيه وأدنى نشاط 200 ساعة وتكلفتها 2,800 جنيه، التكلفة المتغيرة للساعة:',
+        options: ['8 جنيهات', '6 جنيهات', '4 جنيهات', '12 جنيهاً'],
+        answer: 1,
+        explanation: 'طريقة الحساب: `(6,400 − 2,800) ÷ (800 − 200) = 3,600 ÷ 600 = 6` جنيهات/ساعة.'
+      },
+
+      // Topic: absorption (77..85)
+      {
+        id: 'mcq-77', origNum: 77, type: 'mcq', topic: 'absorption',
+        text: 'في النظرية الإجمالية، تشتمل تكلفة المنتج الصناعي على:',
+        options: ['التكاليف المباشرة والمتغيرة فقط', 'جميع التكاليف الصناعية مباشرة وغير مباشرة (متغيرة وثابتة)', 'التكاليف التسويقية والإدارية', 'التكاليف المتغيرة فقط'],
+        answer: 1,
+        explanation: 'تحمل النظرية الإجمالية (الشاملة) المنتج بكل التكاليف الصناعية سواء كانت ثابتة أو متغيرة، مباشرة أو غير مباشرة.'
+      },
+      {
+        id: 'mcq-78', origNum: 78, type: 'mcq', topic: 'absorption',
+        text: 'التكلفة (الأولية) تشمل:',
+        options: ['مواد مباشرة + تكاليف صناعية غير مباشرة', 'مواد مباشرة + أجور مباشرة', 'أجور مباشرة + تكاليف ثابتة', 'كافة التكاليف المتغيرة'],
+        answer: 1,
+        explanation: '`التكلفة الأولية = المواد المباشرة + الأجور المباشرة`.'
+      },
+      {
+        id: 'mcq-79', origNum: 79, type: 'mcq', topic: 'absorption',
+        text: 'تكلفة الإنتاج التام خلال الفترة تُحسب بـ:',
+        options: ['إجمالي التكاليف الصناعية + تحت التشغيل أول − تحت التشغيل آخر', 'إجمالي التكاليف + مخزون تام آخر', 'التكاليف المباشرة فقط', 'إيراد المبيعات − المصروفات الإدارية'],
+        answer: 0,
+        explanation: '`تكلفة الإنتاج التام = إجمالي التكاليف الصناعية خلال الفترة + تحت التشغيل أول المدة − تحت التشغيل آخر المدة`.'
+      },
+      {
+        id: 'mcq-80', origNum: 80, type: 'mcq', topic: 'absorption',
+        text: 'مجمل الربح وفق قائمة التكاليف الشاملة يتم الوصول إليه بطرح:',
+        options: ['التكاليف المتغيرة من الإيرادات', 'تكلفة المبيعات الصناعية من إيراد المبيعات', 'التكاليف الإدارية من الإيرادات', 'التكاليف الثابتة من الإيرادات'],
+        answer: 1,
+        explanation: '`مجمل الربح = إيراد المبيعات − تكلفة المبيعات الصناعية`.'
+      },
+      {
+        id: 'mcq-81', origNum: 81, type: 'mcq', topic: 'absorption',
+        text: 'أي من العناصر التالية لا يدخل في حساب "تكلفة تصنيع الفترة"؟',
+        options: ['المواد المباشرة المستعملة', 'عمولة رجال البيع (تسويقية)', 'أجور عمال الإنتاج', 'إهلاك آلات المصنع'],
+        answer: 1,
+        explanation: 'عمولة رجال البيع تكلفة تسويقية وليست صناعية، لذلك لا تدخل ضمن تكلفة تصنيع الفترة.'
+      },
+      {
+        id: 'mcq-82', origNum: 82, type: 'mcq', topic: 'absorption',
+        text: 'تكلفة التحويل (التحوير) تشمل:',
+        options: ['مواد مباشرة + أجور مباشرة', 'أجور مباشرة + تكاليف صناعية غير مباشرة', 'مواد مباشرة + تكاليف تسويقية', 'تكاليف ثابتة + تكاليف متغيرة'],
+        answer: 1,
+        explanation: '`تكلفة التحويل = الأجور المباشرة + التكاليف الصناعية غير المباشرة` (تكلفة تحويل المواد إلى منتج تام).'
+      },
+      {
+        id: 'mcq-83', origNum: 83, type: 'mcq', topic: 'absorption',
+        text: 'قوائم التكاليف الشاملة تخدم بشكل أساسي:',
+        options: ['التقارير المالية الخارجية والمراجعة', 'القرارات الإدارية السريعة في الأجل القصير جداً', 'مفاوضات النقابات فقط', 'حساب نقطة التعادل بدقة'],
+        answer: 0,
+        explanation: 'الطريقة الشاملة هي المعتمدة وفق المعايير المحاسبية الدولية لإعداد القوائم المالية الخارجية.'
+      },
+      {
+        id: 'mcq-84', origNum: 84, type: 'mcq', topic: 'absorption',
+        text: 'إذا ظهر حساب "إنتاج تام أول المدة" بقيمة 10,000 والتام خلال الفترة 50,000 وتام آخر المدة 15,000، فإن تكلفة الإنتاج المباع تكون:',
+        options: ['45,000 جنيه', '55,000 جنيه', '65,000 جنيه', '75,000 جنيه'],
+        answer: 0,
+        explanation: 'طريقة الحساب: `(10,000 + 50,000) − 15,000 = 60,000 − 15,000 = 45,000` جنيه.'
+      },
+      {
+        id: 'mcq-85', origNum: 85, type: 'mcq', topic: 'absorption',
+        text: 'طريقة التكاليف الإجمالية تؤدي إلى تحمل الوحدات المباعة بـ:',
+        options: ['تكاليفها المتغيرة فقط', 'نصيبها من التكاليف الصناعية الثابتة والمتغيرة', 'التكاليف الإدارية بالكامل', 'لا شيء مما سبق'],
+        answer: 1,
+        explanation: 'لأن كل وحدة منتجة ومباعة تُحمّل بجميع التكاليف الصناعية (الثابتة والمتغيرة).'
+      },
+
+      // Topic: variable (89..100)
+      {
+        id: 'mcq-89', origNum: 89, type: 'mcq', topic: 'variable',
+        text: 'وفق نظرية التكاليف المتغيرة، تكلفة المنتج تقتصر على:',
+        options: ['المواد المباشرة فقط', 'التكاليف الصناعية المتغيرة فقط', 'كافة التكاليف المباشرة والغير مباشرة', 'التكاليف الثابتة'],
+        answer: 1,
+        explanation: 'تقتصر تكلفة المنتج على المواد المباشرة والأجور المباشرة و`ت.ص.غ.م` المتغيرة فقط.'
+      },
+      {
+        id: 'mcq-90', origNum: 90, type: 'mcq', topic: 'variable',
+        text: 'المصطلح "هامش المساهمة" (الربح الحدي) يُحسب بـ:',
+        options: ['الإيرادات − تكلفة المبيعات الإجمالية', 'الإيرادات − إجمالي التكاليف المتغيرة', 'مجمل الربح − المصروفات الإدارية', 'الإيرادات − التكاليف الثابتة'],
+        answer: 1,
+        explanation: '`هامش المساهمة = إيراد المبيعات − إجمالي التكاليف المتغيرة (الصناعية والتسويقية)`.'
+      },
+      {
+        id: 'mcq-91', origNum: 91, type: 'mcq', topic: 'variable',
+        text: 'في قائمة التكاليف المتغيرة، التكاليف الصناعية غير المباشرة الثابتة يُتعامل معها في القائمة كـ:',
+        options: ['عبء على تكلفة المبيعات', 'تكلفة زمنية تُخصم دفعة واحدة من هامش المساهمة', 'جزء من تكلفة مخزون الإنتاج التام', 'تكلفة تسويقية'],
+        answer: 1,
+        explanation: 'تُعتبر تكلفة فترة (زمنية) تُخصم بالكامل من هامش المساهمة للوصول إلى صافي الربح.'
+      },
+      {
+        id: 'mcq-92', origNum: 92, type: 'mcq', topic: 'variable',
+        text: 'عندما تكون كمية الإنتاج أكبر من كمية المبيعات (يوجد زيادة بالمخزون)، فإن صافي الربح وفقاً للطريقة المتغيرة يكون:',
+        options: ['أكبر من صافي الربح بالطريقة الإجمالية', 'أقل من صافي الربح بالطريقة الإجمالية', 'مساوياً لصافي الربح بالطريقة الإجمالية', 'صفراً دائماً'],
+        answer: 1,
+        explanation: 'لأن الإجمالية تؤجل جزءاً من التكاليف الصناعية الثابتة داخل المخزون، مما يرفع صافي ربحها عن المتغيرة.'
+      },
+      {
+        id: 'mcq-93', origNum: 93, type: 'mcq', topic: 'variable',
+        text: 'عندما يكون حجم المبيعات أعلى من حجم الإنتاج (تم السحب من مخزون أول المدة):',
+        options: ['صافي الربح في المتغيرة أكبر من الإجمالية', 'صافي الربح في الإجمالية أكبر من المتغيرة', 'الربح متساوي في الحالتين', 'هامش المساهمة يكون بالسالب'],
+        answer: 0,
+        explanation: 'عند السحب من المخزون تخرج معه تكاليف ثابتة مؤجلة من فترة سابقة في الإجمالية، فينخفض ربحها مقارنة بالمتغيرة.'
+      },
+      {
+        id: 'mcq-94', origNum: 94, type: 'mcq', topic: 'variable',
+        text: 'أي من التكاليف التالية يُمثل تكلفة فترة في نظرية التكاليف المتغيرة؟',
+        options: ['المواد المباشرة', 'الأجور المباشرة', 'التكاليف الصناعية غير المباشرة الثابتة', 'التكاليف الصناعية غير المباشرة المتغيرة'],
+        answer: 2,
+        explanation: 'التكاليف الصناعية غير المباشرة الثابتة تُعامل كتكلفة فترة تُخصم بالكامل من هامش المساهمة.'
+      },
+      {
+        id: 'mcq-95', origNum: 95, type: 'mcq', topic: 'variable',
+        text: 'يُفضل استخدام قائمة التكاليف المتغيرة بواسطة الإدارة عند:',
+        options: ['تقديم الإقرار الضريبي', 'اتخاذ قرارات التسعير في الأجل القصير ونقطة التعادل', 'تقديم التقارير للبنوك للحصول على قروض', 'إعداد الميزانية السنوية المعتمدة'],
+        answer: 1,
+        explanation: 'تُفيد الإدارة داخلياً في تحليل التعادل وقرارات التسعير والطلبيات الخاصة في الأجل القصير.'
+      },
+      {
+        id: 'mcq-96', origNum: 96, type: 'mcq', topic: 'variable',
+        text: 'إذا كان سعر بيع الوحدة 50 جنيهاً والتكلفة المتغيرة للوحدة 30 جنيهاً، والتكاليف الثابتة الإجمالية 100,000 جنيه، فإن هامش المساهمة للوحدة هو:',
+        options: ['50 جنيهاً', '30 جنيهاً', '20 جنيهاً', '80 جنيهاً'],
+        answer: 2,
+        explanation: 'طريقة الحساب: `50 − 30 = 20` جنيهاً للوحدة (التكاليف الثابتة لا تدخل في حساب هامش المساهمة للوحدة).'
+      },
+      {
+        id: 'mcq-97', origNum: 97, type: 'mcq', topic: 'variable',
+        text: 'تتميز طريقة التكاليف المتغيرة بـ:',
+        options: ['قبولها العام من الهيئات المحاسبية الدولية', 'إظهار العلاقة الواضحة بين الحجم والتكلفة والربح', 'تحميل المخزون بأقصى تكلفة ممكنة', 'تضخيم الأرباح عند تضخيم الإنتاج'],
+        answer: 1,
+        explanation: 'فصل التكاليف المتغيرة عن الثابتة يوضح العلاقة المباشرة بين حجم المبيعات والتكلفة والربح (CVP).'
+      },
+      {
+        id: 'mcq-98', origNum: 98, type: 'mcq', topic: 'variable',
+        text: 'تقييم مخزون آخر المدة في قائمة التكاليف المتغيرة يشتمل على:',
+        options: ['المواد المباشرة، والأجور المباشرة، وتكلفة ت.ص.غ.م المتغيرة', 'المواد المباشرة والتكاليف الثابتة', 'المصاريف الإدارية والتسويقية', 'جميع التكاليف الصناعية والتسويقية'],
+        answer: 0,
+        explanation: 'يُقوّم المخزون بالتكلفة الصناعية المتغيرة فقط (مواد مباشرة + أجور مباشرة + `ت.ص.غ.م` متغيرة).'
+      },
+      {
+        id: 'mcq-99', origNum: 99, type: 'mcq', topic: 'variable',
+        text: 'الفرق الأساسي بين صافي الربح في الطريقة الإجمالية والمتغيرة يرجع إلى كيفية معاملة:',
+        options: ['المواد المباشرة', 'التكاليف التسويقية المتغيرة', 'التكاليف الصناعية غير المباشرة الثابتة', 'إيراد المبيعات'],
+        answer: 2,
+        explanation: 'تُحمل على المنتج والمخزون في الإجمالية، وتُخصم كتكلفة فترة في المتغيرة.'
+      },
+      {
+        id: 'mcq-100', origNum: 100, type: 'mcq', topic: 'variable',
+        text: 'إذا تساوى حجم الإنتاج تماماً مع حجم المبيعات في فترة معينة (لا يوجد تغير في المخزون)، فإن:',
+        options: ['الربح في الإجمالية أكبر من الربح في المتغيرة', 'الربح في المتغيرة أكبر من الربح في الإجمالية', 'صافي الربح متساوي في الطريقتين', 'هامش المساهمة = صفر'],
+        answer: 2,
+        explanation: 'عدم تغير المخزون يعني تحميل الفترة بنفس مقدار التكاليف الثابتة في كلتا الطريقتين، فيتساوى صافي الربح.'
+      }
+    ];
+
+    const AR_LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const STORAGE_KEY = 'cost_accounting_study_v1';
+
+    // =========================================================================
+    // STATE MANAGEMENT (with safe localStorage persistence)
+    // =========================================================================
+    function createEmptyProgress() {
+      return {
+        mastered: {},     // id -> true
+        wrong: {},        // id -> true
+        bookmarks: {},    // id -> true
+        history: []       // { date, scorePct, correct, total, wrongCount, timeSec, scopeLabel }
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createEmptyProgress();
+        const parsed = JSON.parse(raw);
+        return {
+          mastered: parsed.mastered || {},
+          wrong: parsed.wrong || {},
+          bookmarks: parsed.bookmarks || {},
+          history: Array.isArray(parsed.history) ? parsed.history.slice(0, 20) : []
+        };
+      } catch (e) {
+        return createEmptyProgress();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) { /* storage unavailable in sandbox */ }
+      updateHeaderBadges();
+    }
+
+    const state = {
+      view: 'home', // home | study | flashcards | exam | summary
+      progress: loadProgress(),
+      // Study mode state
+      study: {
+        topic: 'all',
+        type: 'all',
+        status: 'all', // all | unmastered | wrong | bookmarked
+        search: '',
+        hideAnswers: true,
+        revealed: {},  // id -> true
+        picks: {}      // id -> selected answer (bool or option index)
+      },
+      // Flashcards state
+      fc: {
+        topic: 'all',
+        type: 'all',
+        onlyWrong: false,
+        deck: [],
+        index: 0,
+        flipped: false
+      },
+      // Exam state
+      exam: {
+        phase: 'setup', // setup | active | results
+        config: {
+          topics: TOPICS.map(t => t.id),
+          source: 'all', // all | wrong | bookmarked
+          type: 'all',   // all | tf | mcq
+          count: 20,     // number or 'all'
+          timerMin: 20,  // 0 = none
+          shuffleQ: true,
+          shuffleOpts: false,
+          mode: 'real'   // real | practice
+        },
+        questions: [],   // array of { q, optOrder }
+        answers: {},     // q.id -> bool or original option index
+        flagged: {},     // q.id -> true
+        current: 0,
+        startedAt: 0,
+        remainingSec: 0,
+        elapsedSec: 0,
+        timerId: null,
+        showNav: false,
+        reviewFilter: 'all', // all | wrong | correct | skipped
+        lastResult: null
+      },
+      // High-low interactive calculator state
+      calc: {
+        highX: 5000,
+        highY: 25000,
+        lowX: 1000,
+        lowY: 9000,
+        targetX: 3000
+      }
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRich(str) {
+      // Escape first, then convert `formula` spans to LTR isolated monospace spans
+      return escapeHtml(str).replace(/`([^`]+)`/g, '<span class="math-inline">$1</span>');
+    }
+
+    function getTopic(id) {
+      return TOPICS.find(t => t.id === id) || TOPICS[0];
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function answerText(q, val) {
+      if (val === undefined || val === null) return 'لم يُجب';
+      if (q.type === 'tf') return val === true ? 'صح' : 'خطأ';
+      const letter = AR_LETTERS[val] || '';
+      return `${letter}) ${q.options[val]}`;
+    }
+
+    function getGradeInfo(pct) {
+      if (pct >= 90) return { label: 'ممتاز! جاهز للامتحان', color: 'var(--success)', cls: 'soft-success' };
+      if (pct >= 80) return { label: 'جيد جداً', color: 'var(--success)', cls: 'soft-success' };
+      if (pct >= 70) return { label: 'جيد', color: 'var(--primary)', cls: 'soft-primary' };
+      if (pct >= 50) return { label: 'مقبول · راجع الأخطاء', color: 'var(--warning)', cls: 'soft-warning' };
+      return { label: 'يحتاج مراجعة مركزة', color: 'var(--error)', cls: 'soft-error' };
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 rounded-xl text-xs font-medium shadow-lg border card-surface fade-in';
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2000);
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modalRoot');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function openConfirmModal(title, body, confirmLabel, onConfirm, isDanger = false) {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="w-full max-w-md rounded-2xl card-surface p-5 space-y-4 shadow-xl fade-in">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-bold">${escapeHtml(title)}</h3>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(body)}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="modalCancel" class="btn-outline px-4 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">إلغاء</button>
+            <button id="modalOk" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" style="background: ${isDanger ? 'var(--error)' : 'var(--primary)'}; color: var(--primary-foreground);">${escapeHtml(confirmLabel)}</button>
+          </div>
+        </div>
+      `;
+      root.classList.remove('hidden');
+      document.getElementById('modalCancel').onclick = closeModal;
+      document.getElementById('modalOk').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+      root.onclick = (e) => { if (e.target === root) closeModal(); };
+    }
+
+    function updateHeaderBadges() {
+      const total = QUESTIONS.length;
+      const masteredCount = Object.keys(state.progress.mastered).filter(k => state.progress.mastered[k]).length;
+      const wrongCount = Object.keys(state.progress.wrong).filter(k => state.progress.wrong[k]).length;
+      const pct = Math.round((masteredCount / total) * 100);
+      const pctEl = document.getElementById('headerMasteryPct');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      const wrongEl = document.getElementById('headerWrongCount');
+      const wrongBtn = document.getElementById('quickWrongBtn');
+      if (wrongEl && wrongBtn) {
+        wrongEl.textContent = String(wrongCount);
+        wrongBtn.classList.toggle('hidden', wrongCount === 0);
+        wrongBtn.classList.toggle('sm:inline-flex', wrongCount > 0);
+      }
+      // Update active nav tab
+      document.querySelectorAll('#mainNav [data-view]').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.view === state.view);
+      });
+    }
+
+    function stopExamTimer() {
+      if (state.exam.timerId) {
+        clearInterval(state.exam.timerId);
+        state.exam.timerId = null;
+      }
+    }
+
+    function navigate(view) {
+      if (state.view === 'exam' && state.exam.phase === 'active' && view !== 'exam') {
+        openConfirmModal(
+          'مغادرة الامتحان الحالي؟',
+          'لديك امتحان قيد التقدم. إذا غادرت الآن ستفقد إجابات هذا الامتحان.',
+          'مغادرة',
+          () => {
+            stopExamTimer();
+            state.exam.phase = 'setup';
+            state.view = view;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          },
+          true
+        );
+        return;
+      }
+      state.view = view;
+      if (view === 'flashcards' && state.fc.deck.length === 0) {
+        buildFlashcardDeck();
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildFlashcardDeck(shouldShuffle = false) {
+      let list = QUESTIONS.filter(q => {
+        if (state.fc.topic !== 'all' && q.topic !== state.fc.topic) return false;
+        if (state.fc.type !== 'all' && q.type !== state.fc.type) return false;
+        if (state.fc.onlyWrong && !state.progress.wrong[q.id]) return false;
+        return true;
+      });
+      if (shouldShuffle) list = shuffle(list);
+      state.fc.deck = list;
+      state.fc.index = 0;
+      state.fc.flipped = false;
+    }
+
+    function getFilteredStudyQuestions() {
+      const term = state.study.search.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (state.study.topic !== 'all' && q.topic !== state.study.topic) return false;
+        if (state.study.type !== 'all' && q.type !== state.study.type) return false;
+        if (state.study.status === 'unmastered' && state.progress.mastered[q.id]) return false;
+        if (state.study.status === 'wrong' && !state.progress.wrong[q.id]) return false;
+        if (state.study.status === 'bookmarked' && !state.progress.bookmarks[q.id]) return false;
+        if (term) {
+          const hay = [
+            q.text,
+            q.explanation,
+            String(q.origNum),
+            ...(q.options || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getExamPool() {
+      const cfg = state.exam.config;
+      return QUESTIONS.filter(q => {
+        if (cfg.source === 'wrong' && !state.progress.wrong[q.id]) return false;
+        if (cfg.source === 'bookmarked' && !state.progress.bookmarks[q.id]) return false;
+        if (cfg.source === 'all' && !cfg.topics.includes(q.topic)) return false;
+        if (cfg.type !== 'all' && q.type !== cfg.type) return false;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // RENDER: HOME
+    // =========================================================================
+    function renderHome() {
+      const total = QUESTIONS.length;
+      const tfCount = QUESTIONS.filter(q => q.type === 'tf').length;
+      const mcqCount = QUESTIONS.filter(q => q.type === 'mcq').length;
+      const masteredCount = Object.keys(state.progress.mastered).filter(k => state.progress.mastered[k]).length;
+      const wrongCount = Object.keys(state.progress.wrong).filter(k => state.progress.wrong[k]).length;
+      const bmCount = Object.keys(state.progress.bookmarks).filter(k => state.progress.bookmarks[k]).length;
+      const masteryPct = Math.round((masteredCount / total) * 100);
+      const lastAttempt = state.progress.history[0];
+
+      const topicCardsHtml = TOPICS.map(t => {
+        const qs = QUESTIONS.filter(q => q.topic === t.id);
+        const tTf = qs.filter(q => q.type === 'tf').length;
+        const tMcq = qs.filter(q => q.type === 'mcq').length;
+        const tMastered = qs.filter(q => state.progress.mastered[q.id]).length;
+        const tWrong = qs.filter(q => state.progress.wrong[q.id]).length;
+        const pct = Math.round((tMastered / qs.length) * 100);
+        return `
+          <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${t.accent};"></span>
+                  <h3 class="font-bold text-sm sm:text-base leading-snug">${escapeHtml(t.title)}</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t.desc)}</p>
+              </div>
+              <span class="shrink-0 text-xs font-bold tabular-nums px-2 py-1 rounded-lg border soft-muted">${qs.length} سؤال</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>${tTf} صح/خطأ</span>
+              <span>•</span>
+              <span>${tMcq} اختيار من متعدد</span>
+              ${tWrong > 0 ? `<span>•</span><span class="font-semibold" style="color: var(--error);">${tWrong} خطأ</span>` : ''}
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-[var(--muted-foreground)]">التقدم (${tMastered}/${qs.length})</span>
+                <span class="font-bold tabular-nums">${pct}%</span>
+              </div>
+              <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 9%, transparent);">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${t.accent};"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button data-action="study-topic" data-topic="${t.id}" class="btn-outline flex-1 py-2 px-3 rounded-xl text-xs font-semibold cursor-pointer">مراجعة الأسئلة</button>
+              <button data-action="quiz-topic" data-topic="${t.id}" class="btn-primary flex-1 py-2 px-3 rounded-xl text-xs font-semibold cursor-pointer">اختبار الموضوع</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const historyHtml = state.progress.history.length > 0 ? `
+        <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold">آخر الامتحانات</h2>
+            <button id="clearProgressBtn" class="text-xs font-medium cursor-pointer hover:underline" style="color: var(--error);">مسح السجل والتقدم</button>
+          </div>
+          <div class="divide-y divide-[var(--card-border)]">
+            ${state.progress.history.slice(0, 6).map(h => {
+              const g = getGradeInfo(h.scorePct);
+              return `
+                <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                  <div class="min-w-0">
+                    <div class="font-semibold truncate">${escapeHtml(h.scopeLabel)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(h.date)} · ${h.correct}/${h.total} صح · ${formatTime(h.timeSec)}</div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg border font-bold text-xs tabular-nums ${g.cls}">${h.scorePct}%</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Hero Card -->
+          <section class="card-surface rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div class="space-y-2.5 min-w-0">
+                <h2 class="text-lg sm:text-2xl font-bold leading-snug">جاهز لمراجعة محاسبة التكاليف؟</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-xl">
+                  يضم الموقع كل الأسئلة الموجودة في الملف (${total} سؤالاً: ${tfCount} صح أو خطأ + ${mcqCount} اختيار من متعدد) مع شرح وطريقة الحل خطوة بخطوة، ونظام امتحان كامل ومراجعة للأخطاء.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1.5">
+                  <button data-action="go-exam" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">ابدأ امتحان مخصص</button>
+                  <button data-action="go-study" class="btn-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">مراجعة بنك الأسئلة</button>
+                  <button data-action="go-flashcards" class="btn-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">بطاقات سريعة</button>
+                  ${wrongCount > 0 ? `<button data-action="retry-wrong" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border soft-error cursor-pointer">اختبر أخطاءك (${wrongCount})</button>` : ''}
+                </div>
+              </div>
+
+              <!-- Mastery Ring -->
+              <div class="flex sm:flex-col items-center gap-3 sm:gap-1.5 shrink-0 self-start sm:self-center">
+                <div class="score-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full p-2 flex items-center justify-center" style="--pct: ${masteryPct}; --ring-color: var(--primary);">
+                  <div class="score-ring-inner w-full h-full rounded-full flex flex-col items-center justify-center">
+                    <span class="text-lg sm:text-xl font-bold tabular-nums">${masteryPct}%</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">إتقان</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Stats Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5 pt-4 border-t border-[var(--card-border)]">
+              <div class="card-subtle rounded-xl p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">أسئلة أُتقنت</div>
+                <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5">${masteredCount} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${total}</span></div>
+              </div>
+              <div class="card-subtle rounded-xl p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">أخطاء للمراجعة</div>
+                <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5" style="color: ${wrongCount > 0 ? 'var(--error)' : 'var(--foreground)'};">${wrongCount}</div>
+              </div>
+              <div class="card-subtle rounded-xl p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">أسئلة محفوظة</div>
+                <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5" style="color: ${bmCount > 0 ? 'var(--warning)' : 'var(--foreground)'};">${bmCount}</div>
+              </div>
+              <div class="card-subtle rounded-xl p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">آخر درجة امتحان</div>
+                <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5">${lastAttempt ? `${lastAttempt.scorePct}%` : '—'}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Topic Grid -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base sm:text-lg font-bold">موضوعات المنهج</h2>
+              <button data-action="go-summary" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--primary);">ملخص القوانين والحاسبة ←</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${topicCardsHtml}
+            </div>
+          </section>
+
+          ${historyHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: STUDY / QUESTION BANK
+    // =========================================================================
+    function renderStudy() {
+      const list = getFilteredStudyQuestions();
+      const s = state.study;
+      const cardsHtml = list.length === 0 ? `
+        <div class="card-surface rounded-2xl p-8 text-center space-y-2">
+          <div class="font-bold text-base">لا توجد أسئلة مطابقة للفلاتر الحالية</div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">جرّب مسح البحث أو تغيير اختيار الموضوع أو الحالة.</p>
+          <button id="resetStudyFilters" class="btn-outline mt-2 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">عرض كل الأسئلة</button>
+        </div>
+      ` : list.map(q => {
+        const topic = getTopic(q.topic);
+        const isMastered = !!state.progress.mastered[q.id];
+        const isWrong = !!state.progress.wrong[q.id];
+        const isBm = !!state.progress.bookmarks[q.id];
+        const hasPick = Object.prototype.hasOwnProperty.call(s.picks, q.id);
+        const picked = s.picks[q.id];
+        const isRevealed = !s.hideAnswers || !!s.revealed[q.id] || hasPick;
+
+        let optionsHtml = '';
+        if (q.type === 'tf') {
+          const choices = [{ val: true, label: 'صح' }, { val: false, label: 'خطأ' }];
+          optionsHtml = `
+            <div class="grid grid-cols-2 gap-2.5">
+              ${choices.map(ch => {
+                const isCorrect = q.answer === ch.val;
+                const isPicked = hasPick && picked === ch.val;
+                let cls = 'option-btn';
+                if (isRevealed && isCorrect) cls += ' option-correct';
+                else if (isPicked && !isCorrect) cls += ' option-wrong';
+                return `
+                  <button data-study-pick="${q.id}" data-val="${ch.val}" class="${cls} rounded-xl px-4 py-2.5 text-sm font-bold flex items-center justify-between gap-2 cursor-pointer">
+                    <span>${ch.label}</span>
+                    ${isRevealed && isCorrect ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : ''}
+                    ${isPicked && !isCorrect ? '<span class="text-xs font-bold" style="color: var(--error);">✗</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          optionsHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, idx) => {
+                const isCorrect = q.answer === idx;
+                const isPicked = hasPick && picked === idx;
+                let cls = 'option-btn';
+                if (isRevealed && isCorrect) cls += ' option-correct';
+                else if (isPicked && !isCorrect) cls += ' option-wrong';
+                return `
+                  <button data-study-pick="${q.id}" data-val="${idx}" class="${cls} rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-right flex items-start justify-between gap-2 cursor-pointer">
+                    <div class="flex items-start gap-2 min-w-0">
+                      <span class="shrink-0 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold mt-0.5" style="border-color: currentColor; opacity: 0.75;">${AR_LETTERS[idx]}</span>
+                      <span class="leading-relaxed">${formatRich(opt)}</span>
+                    </div>
+                    ${isRevealed && isCorrect ? '<span class="shrink-0 text-xs font-bold mt-0.5" style="color: var(--success);">✓</span>' : ''}
+                    ${isPicked && !isCorrect ? '<span class="shrink-0 text-xs font-bold mt-0.5" style="color: var(--error);">✗</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="card-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="font-bold tabular-nums px-2 py-0.5 rounded-md border soft-muted">#${q.origNum}</span>
+                <span class="px-2 py-0.5 rounded-md border font-medium" style="border-color: color-mix(in srgb, ${topic.accent} 40%, transparent); background: color-mix(in srgb, ${topic.accent} 12%, transparent); color: var(--foreground);">${escapeHtml(topic.shortTitle)}</span>
+                <span class="px-2 py-0.5 rounded-md border soft-muted">${q.type === 'tf' ? 'صح / خطأ' : 'اختيار من متعدد'}</span>
+                ${isWrong ? '<span class="px-2 py-0.5 rounded-md border soft-error font-semibold">خطأ سابق</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-toggle-bm="${q.id}" class="px-2 py-1 rounded-lg border text-xs cursor-pointer ${isBm ? 'soft-warning font-bold' : 'soft-muted'}" title="${isBm ? 'إزالة من المحفوظات' : 'حفظ السؤال للمراجعة'}">${isBm ? '★' : '☆'}</button>
+                <button data-toggle-master="${q.id}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${isMastered ? 'soft-success' : 'soft-muted'}" title="تحديد كمتقن">${isMastered ? 'متقن ✓' : 'تم الفهم؟'}</button>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold leading-relaxed">${formatRich(q.text)}</p>
+
+            ${optionsHtml}
+
+            <div class="pt-1">
+              ${isRevealed ? `
+                <div class="rounded-xl p-3 border text-xs sm:text-sm leading-relaxed space-y-1" style="background: color-mix(in srgb, var(--primary) 7%, var(--card)); border-color: color-mix(in srgb, var(--primary) 28%, transparent);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold" style="color: var(--primary);">الإجابة الصحيحة: ${formatRich(answerText(q, q.answer))}</span>
+                    ${hasPick ? `<button data-study-clear="${q.id}" class="text-xs underline text-[var(--muted-foreground)] cursor-pointer">إعادة المحاولة</button>` : ''}
+                  </div>
+                  <p class="text-[var(--foreground)]" style="opacity: 0.92;">${formatRich(q.explanation)}</p>
+                </div>
+              ` : `
+                <button data-study-reveal="${q.id}" class="btn-outline px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">إظهار الإجابة والشرح</button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-4 fade-in">
+          <!-- Filters Bar -->
+          <section class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="relative flex-1 min-w-0">
+                <input id="studySearch" type="text" value="${escapeHtml(s.search)}" placeholder="ابحث في نص السؤال أو رقم السؤال أو الشرح..." class="w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="toggleHideAnswers" class="px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${s.hideAnswers ? 'soft-primary' : 'btn-outline'}">
+                  ${s.hideAnswers ? 'وضع التدريب: الإجابات مخفية' : 'وضع القراءة: الإجابات ظاهرة'}
+                </button>
+                <span class="text-xs font-bold tabular-nums px-2.5 py-2 rounded-xl border soft-muted">${list.length} / ${QUESTIONS.length}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="studyTopic" class="rounded-xl px-3 py-2 text-xs sm:text-sm cursor-pointer">
+                <option value="all" ${s.topic === 'all' ? 'selected' : ''}>كل الموضوعات (4)</option>
+                ${TOPICS.map(t => `<option value="${t.id}" ${s.topic === t.id ? 'selected' : ''}>${escapeHtml(t.title)}</option>`).join('')}
+              </select>
+              <select id="studyType" class="rounded-xl px-3 py-2 text-xs sm:text-sm cursor-pointer">
+                <option value="all" ${s.type === 'all' ? 'selected' : ''}>كل الأنواع (صح/خطأ + اختيار)</option>
+                <option value="tf" ${s.type === 'tf' ? 'selected' : ''}>صح أو خطأ فقط</option>
+                <option value="mcq" ${s.type === 'mcq' ? 'selected' : ''}>اختيار من متعدد فقط</option>
+              </select>
+              <select id="studyStatus" class="rounded-xl px-3 py-2 text-xs sm:text-sm cursor-pointer">
+                <option value="all" ${s.status === 'all' ? 'selected' : ''}>كل الحالات</option>
+                <option value="unmastered" ${s.status === 'unmastered' ? 'selected' : ''}>لم يُتقن بعد</option>
+                <option value="wrong" ${s.status === 'wrong' ? 'selected' : ''}>الأخطاء السابقة فقط</option>
+                <option value="bookmarked" ${s.status === 'bookmarked' ? 'selected' : ''}>الأسئلة المحفوظة ★</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            ${cardsHtml}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: FLASHCARDS
+    // =========================================================================
+    function renderFlashcards() {
+      const fc = state.fc;
+      const q = fc.deck[fc.index];
+      const pct = fc.deck.length > 0 ? Math.round(((fc.index + 1) / fc.deck.length) * 100) : 0;
+
+      return `
+        <div class="space-y-4 max-w-2xl mx-auto fade-in">
+          <!-- Controls -->
+          <section class="card-surface rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center gap-2">
+            <select id="fcTopic" class="flex-1 min-w-[160px] rounded-xl px-3 py-2 text-xs sm:text-sm cursor-pointer">
+              <option value="all" ${fc.topic === 'all' ? 'selected' : ''}>كل الموضوعات</option>
+              ${TOPICS.map(t => `<option value="${t.id}" ${fc.topic === t.id ? 'selected' : ''}>${escapeHtml(t.shortTitle)}</option>`).join('')}
+            </select>
+            <select id="fcType" class="rounded-xl px-3 py-2 text-xs sm:text-sm cursor-pointer">
+              <option value="all" ${fc.type === 'all' ? 'selected' : ''}>الكل</option>
+              <option value="tf" ${fc.type === 'tf' ? 'selected' : ''}>صح/خطأ</option>
+              <option value="mcq" ${fc.type === 'mcq' ? 'selected' : ''}>اختيار</option>
+            </select>
+            <button id="fcOnlyWrong" class="px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${fc.onlyWrong ? 'soft-error' : 'soft-muted'}">الأخطاء فقط</button>
+            <button id="fcShuffle" class="btn-outline px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer">خلط</button>
+          </section>
+
+          ${!q ? `
+            <div class="card-surface rounded-2xl p-8 text-center space-y-2">
+              <div class="font-bold">لا توجد بطاقات مطابقة</div>
+              <p class="text-xs text-[var(--muted-foreground)]">غيّر التصفية أو أوقف خيار "الأخطاء فقط".</p>
+            </div>
+          ` : `
+            <!-- Progress -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+                <span>بطاقة ${fc.index + 1} من ${fc.deck.length}</span>
+                <span>سؤال #${q.origNum} · ${escapeHtml(getTopic(q.topic).shortTitle)}</span>
+              </div>
+              <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 10%, transparent);">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: var(--primary);"></div>
+              </div>
+            </div>
+
+            <!-- Card -->
+            <div id="fcCard" class="card-surface flashcard-body rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer select-none" role="button" tabindex="0" aria-label="اقلب البطاقة">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg border font-semibold ${fc.flipped ? 'soft-success' : 'soft-primary'}">${fc.flipped ? 'الإجابة والشرح' : 'السؤال'}</span>
+                <span class="text-[var(--muted-foreground)]">${q.type === 'tf' ? 'صح أو خطأ' : 'اختيار من متعدد'}</span>
+              </div>
+
+              ${!fc.flipped ? `
+                <div class="space-y-4 my-auto">
+                  <p class="text-base sm:text-xl font-bold leading-relaxed text-center">${formatRich(q.text)}</p>
+                  ${q.type === 'mcq' ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                      ${q.options.map((opt, idx) => `
+                        <div class="card-subtle rounded-xl px-3 py-2 text-xs sm:text-sm text-right">
+                          <span class="font-bold ml-1">${AR_LETTERS[idx]})</span>${formatRich(opt)}
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="text-center text-xs text-[var(--muted-foreground)]">اضغط على البطاقة أو زر <span class="math-inline">Space</span> لإظهار الإجابة</div>
+              ` : `
+                <div class="space-y-4 my-auto text-center">
+                  <div class="inline-block px-4 py-2 rounded-xl border soft-success text-base sm:text-lg font-bold">
+                    ${formatRich(answerText(q, q.answer))}
+                  </div>
+                  <p class="text-sm sm:text-base leading-relaxed text-[var(--foreground)] max-w-xl mx-auto">${formatRich(q.explanation)}</p>
+                </div>
+                <div class="text-center text-xs text-[var(--muted-foreground)]">اضغط للعودة للسؤال</div>
+              `}
+            </div>
+
+            <!-- Action buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="fcPrev" ${fc.index === 0 ? 'disabled' : ''} class="btn-outline py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">→ السابق</button>
+              <button id="fcNeedReview" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border soft-error cursor-pointer">راجعني لاحقاً</button>
+              <button id="fcKnowIt" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border soft-success cursor-pointer">حفظته ✓</button>
+              <button id="fcNext" ${fc.index === fc.deck.length - 1 ? 'disabled' : ''} class="btn-primary py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">التالي ←</button>
+            </div>
+            <p class="text-center text-xs text-[var(--muted-foreground)]">اختصارات لوحة المفاتيح: <span class="math-inline">Space</span> قلب البطاقة · <span class="math-inline">←</span> التالي · <span class="math-inline">→</span> السابق</p>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: EXAM (Setup / Active / Results)
+    // =========================================================================
+    function renderExam() {
+      if (state.exam.phase === 'active') return renderExamActive();
+      if (state.exam.phase === 'results') return renderExamResults();
+      return renderExamSetup();
+    }
+
+    function renderExamSetup() {
+      const cfg = state.exam.config;
+      const pool = getExamPool();
+      const wrongCount = Object.keys(state.progress.wrong).filter(k => state.progress.wrong[k]).length;
+      const bmCount = Object.keys(state.progress.bookmarks).filter(k => state.progress.bookmarks[k]).length;
+      const finalCount = cfg.count === 'all' ? pool.length : Math.min(cfg.count, pool.length);
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-4 fade-in">
+          <section class="card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="space-y-1">
+              <h2 class="text-lg sm:text-xl font-bold">إعداد امتحان جديد</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">اختر الموضوعات وعدد الأسئلة والوقت ثم ابدأ الامتحان فوراً.</p>
+            </div>
+
+            <!-- Source -->
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-[var(--muted-foreground)]">مصدر الأسئلة</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button data-cfg-source="all" class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer ${cfg.source === 'all' ? 'soft-primary' : 'btn-outline'}">من الموضوعات (${QUESTIONS.length})</button>
+                <button data-cfg-source="wrong" ${wrongCount === 0 ? 'disabled' : ''} class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer ${cfg.source === 'wrong' ? 'soft-error' : 'btn-outline'}">أخطائي السابقة (${wrongCount})</button>
+                <button data-cfg-source="bookmarked" ${bmCount === 0 ? 'disabled' : ''} class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer ${cfg.source === 'bookmarked' ? 'soft-warning' : 'btn-outline'}">المحفوظة ★ (${bmCount})</button>
+              </div>
+            </div>
+
+            <!-- Topics Multi-select (only when source=all) -->
+            ${cfg.source === 'all' ? `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-bold text-[var(--muted-foreground)]">اختر الموضوعات</label>
+                  <button id="toggleAllTopics" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--primary);">
+                    ${cfg.topics.length === TOPICS.length ? 'إلغاء الكل' : 'تحديد الكل'}
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${TOPICS.map(t => {
+                    const checked = cfg.topics.includes(t.id);
+                    const cnt = QUESTIONS.filter(q => q.topic === t.id).length;
+                    return `
+                      <label class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border cursor-pointer transition ${checked ? 'soft-primary' : 'card-subtle'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <input type="checkbox" data-cfg-topic="${t.id}" ${checked ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 shrink-0" />
+                          <span class="text-xs sm:text-sm font-semibold truncate">${escapeHtml(t.shortTitle)}</span>
+                        </div>
+                        <span class="text-xs tabular-nums opacity-80 shrink-0">${cnt}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Question Type & Count -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-[var(--muted-foreground)]">نوع الأسئلة</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${[
+                    { val: 'all', label: 'الكل' },
+                    { val: 'tf', label: 'صح/خطأ' },
+                    { val: 'mcq', label: 'اختيار' }
+                  ].map(item => `
+                    <button data-cfg-type="${item.val}" class="py-2 px-2 rounded-xl border text-xs font-semibold cursor-pointer ${cfg.type === item.val ? 'soft-primary' : 'btn-outline'}">${item.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-[var(--muted-foreground)]">عدد الأسئلة</label>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${[10, 20, 30, 40, 'all'].map(n => `
+                    <button data-cfg-count="${n}" class="py-2 px-1 rounded-xl border text-xs font-semibold tabular-nums cursor-pointer ${cfg.count === n ? 'soft-primary' : 'btn-outline'}">${n === 'all' ? 'الكل' : n}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer & Mode -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-[var(--muted-foreground)]">المؤقت الزمني</label>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${[0, 10, 20, 30, 45].map(m => `
+                    <button data-cfg-timer="${m}" class="py-2 px-1 rounded-xl border text-xs font-semibold tabular-nums cursor-pointer ${cfg.timerMin === m ? 'soft-primary' : 'btn-outline'}">${m === 0 ? 'بدون' : `${m} د`}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-[var(--muted-foreground)]">نظام التصحيح</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button data-cfg-mode="real" class="py-2 px-2 rounded-xl border text-xs font-semibold cursor-pointer ${cfg.mode === 'real' ? 'soft-primary' : 'btn-outline'}">في نهاية الامتحان</button>
+                  <button data-cfg-mode="practice" class="py-2 px-2 rounded-xl border text-xs font-semibold cursor-pointer ${cfg.mode === 'practice' ? 'soft-primary' : 'btn-outline'}">تصحيح فوري</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="cfgShuffleQ" type="checkbox" ${cfg.shuffleQ ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4" />
+                <span>ترتيب عشوائي للأسئلة</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="cfgShuffleOpts" type="checkbox" ${cfg.shuffleOpts ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4" />
+                <span>ترتيب عشوائي للاختيارات</span>
+              </label>
+            </div>
+
+            <!-- Launch Bar -->
+            <div class="pt-4 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-[var(--muted-foreground)] tabular-nums">
+                المتاح: <strong class="text-[var(--foreground)]">${pool.length}</strong> سؤال · سيبدأ الامتحان بـ <strong class="text-[var(--foreground)]">${finalCount}</strong> سؤال${cfg.timerMin > 0 ? ` · ${cfg.timerMin} دقيقة` : ''}
+              </div>
+              <button id="startExamBtn" ${finalCount === 0 ? 'disabled' : ''} class="btn-primary px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">
+                ابدأ الامتحان الآن
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderExamActive() {
+      const ex = state.exam;
+      const item = ex.questions[ex.current];
+      const q = item.q;
+      const total = ex.questions.length;
+      const answeredCount = Object.keys(ex.answers).length;
+      const isFlagged = !!ex.flagged[q.id];
+      const hasAns = Object.prototype.hasOwnProperty.call(ex.answers, q.id);
+      const userVal = ex.answers[q.id];
+      const isPractice = ex.config.mode === 'practice';
+      const showFeedback = isPractice && hasAns;
+      const pct = Math.round(((ex.current + 1) / total) * 100);
+      const isLowTime = ex.config.timerMin > 0 && ex.remainingSec <= 120;
+
+      let optionsHtml = '';
+      if (q.type === 'tf') {
+        optionsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[{ val: true, label: 'صح', key: '1' }, { val: false, label: 'خطأ', key: '2' }].map(ch => {
+              const isPicked = hasAns && userVal === ch.val;
+              const isCorrect = q.answer === ch.val;
+              let cls = 'option-btn';
+              if (showFeedback) {
+                if (isCorrect) cls += ' option-correct';
+                else if (isPicked && !isCorrect) cls += ' option-wrong';
+              } else if (isPicked) {
+                cls += ' option-selected';
+              }
+              return `
+                <button data-exam-pick="${ch.val}" ${showFeedback ? 'disabled' : ''} class="${cls} rounded-2xl px-5 py-4 text-base font-bold flex items-center justify-between gap-3 cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs tabular-nums" style="border-color: currentColor; opacity: 0.7;">${ch.key}</span>
+                    <span>${ch.label}</span>
+                  </div>
+                  ${showFeedback && isCorrect ? '<span style="color: var(--success);">✓</span>' : ''}
+                  ${showFeedback && isPicked && !isCorrect ? '<span style="color: var(--error);">✗</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        optionsHtml = `
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.optOrder.map((origIdx, displayIdx) => {
+              const isPicked = hasAns && userVal === origIdx;
+              const isCorrect = q.answer === origIdx;
+              let cls = 'option-btn';
+              if (showFeedback) {
+                if (isCorrect) cls += ' option-correct';
+                else if (isPicked && !isCorrect) cls += ' option-wrong';
+              } else if (isPicked) {
+                cls += ' option-selected';
+              }
+              return `
+                <button data-exam-pick="${origIdx}" ${showFeedback ? 'disabled' : ''} class="${cls} rounded-2xl px-4 py-3.5 text-sm sm:text-base text-right flex items-start justify-between gap-3 cursor-pointer">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <span class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold mt-0.5" style="border-color: currentColor; opacity: 0.75;">${AR_LETTERS[displayIdx]}</span>
+                    <span class="leading-relaxed">${formatRich(q.options[origIdx])}</span>
+                  </div>
+                  ${showFeedback && isCorrect ? '<span class="shrink-0 font-bold" style="color: var(--success);">✓</span>' : ''}
+                  ${showFeedback && isPicked && !isCorrect ? '<span class="shrink-0 font-bold" style="color: var(--error);">✗</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const navGridHtml = ex.showNav ? `
+        <section class="card-surface rounded-2xl p-4 space-y-3 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold">خريطة أسئلة الامتحان</span>
+            <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--primary);"></span>حالي</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--success);"></span>مُجاب</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--warning);"></span>معلّم للمراجعة</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-6 sm:grid-cols-10 gap-1.5">
+            ${ex.questions.map((it, idx) => {
+              const ans = Object.prototype.hasOwnProperty.call(ex.answers, it.q.id);
+              const flg = !!ex.flagged[it.q.id];
+              const cur = idx === ex.current;
+              let style = 'background: transparent; border: 1px solid var(--border); color: var(--foreground);';
+              if (cur) style = 'background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary);';
+              else if (flg) style = 'background: color-mix(in srgb, var(--warning) 20%, transparent); border: 1px solid var(--warning); color: var(--foreground);';
+              else if (ans) style = 'background: color-mix(in srgb, var(--success) 16%, transparent); border: 1px solid var(--success); color: var(--foreground);';
+              return `<button data-exam-jump="${idx}" class="h-9 rounded-lg text-xs font-bold tabular-nums cursor-pointer" style="${style}">${idx + 1}</button>`;
+            }).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-4 fade-in">
+          <!-- Top Exam Bar -->
+          <section class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tabular-nums">
+                <span>سؤال ${ex.current + 1} / ${total}</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">(أُجيب عن ${answeredCount})</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${ex.config.timerMin > 0 ? `
+                  <span id="examTimerReadout" class="px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold tabular-nums ${isLowTime ? 'soft-error pulse-warn' : 'soft-muted'}">
+                    ⏱ ${formatTime(ex.remainingSec)}
+                  </span>
+                ` : ''}
+                <button id="toggleExamNav" class="btn-outline px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">
+                  ${ex.showNav ? 'إخفاء الأرقام' : 'كل الأسئلة'}
+                </button>
+                <button id="finishExamBtn" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+                  تسليم
+                </button>
+              </div>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 10%, transparent);">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: var(--primary);"></div>
+            </div>
+          </section>
+
+          ${navGridHtml}
+
+          <!-- Question Card -->
+          <section class="card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded-md border soft-muted tabular-nums">PDF #${q.origNum}</span>
+                <span class="px-2 py-0.5 rounded-md border soft-muted">${escapeHtml(getTopic(q.topic).shortTitle)}</span>
+                <span class="px-2 py-0.5 rounded-md border soft-muted">${q.type === 'tf' ? 'صح أو خطأ' : 'اختيار من متعدد'}</span>
+              </div>
+              <button id="flagExamQ" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${isFlagged ? 'soft-warning' : 'soft-muted'}">
+                ${isFlagged ? '⚑ مُعلّم للمراجعة' : '⚐ تعليم للمراجعة'}
+              </button>
+            </div>
+
+            <p class="text-base sm:text-lg font-bold leading-relaxed">${formatRich(q.text)}</p>
+
+            ${optionsHtml}
+
+            ${showFeedback ? `
+              <div class="rounded-xl p-3.5 border text-xs sm:text-sm leading-relaxed space-y-1 ${userVal === q.answer ? 'soft-success' : 'soft-error'}">
+                <div class="font-bold">${userVal === q.answer ? 'إجابة صحيحة! أحسنت' : `إجابة خاطئة · الصحيح: ${formatRich(answerText(q, q.answer))}`}</div>
+                <p class="text-[var(--foreground)]" style="opacity: 0.92;">${formatRich(q.explanation)}</p>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- Navigation -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="examPrev" ${ex.current === 0 ? 'disabled' : ''} class="btn-outline px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">→ السابق</button>
+            ${ex.current < total - 1
+              ? `<button id="examNext" class="btn-primary px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">السؤال التالي ←</button>`
+              : `<button id="examSubmitBottom" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" style="background: var(--success); color: var(--background);">إنهاء وتسليم الامتحان</button>`
+            }
+          </div>
+          <p class="text-center text-xs text-[var(--muted-foreground)]">يمكنك استخدام مفاتيح <span class="math-inline">1–4</span> للاختيار و <span class="math-inline">←</span> / <span class="math-inline">→</span> للتنقل</p>
+        </div>
+      `;
+    }
+
+    function renderExamResults() {
+      const res = state.exam.lastResult;
+      const grade = getGradeInfo(res.scorePct);
+      const filter = state.exam.reviewFilter;
+
+      const filteredItems = res.items.filter(it => {
+        if (filter === 'wrong') return it.status === 'wrong';
+        if (filter === 'correct') return it.status === 'correct';
+        if (filter === 'skipped') return it.status === 'skipped';
+        return true;
+      });
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-5 fade-in">
+          <!-- Score Summary -->
+          <section class="card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <div class="score-ring w-28 h-28 rounded-full p-2.5 flex items-center justify-center shrink-0" style="--pct: ${res.scorePct}; --ring-color: ${grade.color};">
+                <div class="score-ring-inner w-full h-full rounded-full flex flex-col items-center justify-center">
+                  <span class="text-2xl font-bold tabular-nums">${res.scorePct}%</span>
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${res.correct}/${res.total}</span>
+                </div>
+              </div>
+
+              <div class="flex-1 text-center sm:text-right space-y-2 min-w-0">
+                <span class="inline-block px-3 py-1 rounded-lg border text-xs font-bold ${grade.cls}">${escapeHtml(grade.label)}</span>
+                <h2 class="text-lg sm:text-xl font-bold">نتيجة الامتحان</h2>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs sm:text-sm text-[var(--muted-foreground)] tabular-nums">
+                  <span class="font-semibold" style="color: var(--success);">✓ ${res.correct} صح</span>
+                  <span class="font-semibold" style="color: var(--error);">✗ ${res.wrong} خطأ</span>
+                  <span>○ ${res.skipped} بدون إجابة</span>
+                  <span>⏱ ${formatTime(res.timeSec)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Per-topic breakdown -->
+            <div class="space-y-2.5 pt-4 border-t border-[var(--card-border)]">
+              <h3 class="text-xs sm:text-sm font-bold">أداؤك حسب الموضوع</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${res.topicStats.map(ts => {
+                  const barColor = ts.pct >= 75 ? 'var(--success)' : ts.pct >= 50 ? 'var(--warning)' : 'var(--error)';
+                  return `
+                    <div class="card-subtle rounded-xl p-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold truncate">${escapeHtml(ts.title)}</span>
+                        <span class="font-bold tabular-nums shrink-0">${ts.correct}/${ts.total} (${ts.pct}%)</span>
+                      </div>
+                      <div class="h-1.5 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 10%, transparent);">
+                        <div class="h-full rounded-full" style="width: ${ts.pct}%; background: ${barColor};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button id="resNewExam" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">امتحان جديد</button>
+              ${res.wrong + res.skipped > 0 ? `<button id="resRetryWrong" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border soft-error cursor-pointer">إعادة الأخطاء فقط (${res.wrong + res.skipped})</button>` : ''}
+              <button id="resGoHome" class="btn-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">العودة للرئيسية</button>
+            </div>
+          </section>
+
+          <!-- Detailed Review -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold">مراجعة الإجابات التفصيلية</h3>
+              <div class="flex items-center gap-1.5 overflow-x-auto nav-scroll">
+                ${[
+                  { val: 'all', label: `الكل (${res.total})` },
+                  { val: 'wrong', label: `خطأ (${res.wrong})` },
+                  { val: 'skipped', label: `متروك (${res.skipped})` },
+                  { val: 'correct', label: `صح (${res.correct})` }
+                ].map(f => `
+                  <button data-res-filter="${f.val}" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap cursor-pointer ${filter === f.val ? 'soft-primary' : 'soft-muted'}">${f.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${filteredItems.length === 0 ? `
+                <div class="card-surface rounded-2xl p-6 text-center text-sm text-[var(--muted-foreground)]">لا توجد أسئلة في هذا القسم.</div>
+              ` : filteredItems.map(it => {
+                const badgeCls = it.status === 'correct' ? 'soft-success' : it.status === 'wrong' ? 'soft-error' : 'soft-warning';
+                const badgeText = it.status === 'correct' ? 'إجابة صحيحة' : it.status === 'wrong' ? 'إجابة خاطئة' : 'لم يُجب';
+                return `
+                  <article class="card-surface rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-bold tabular-nums px-2 py-0.5 rounded-md border soft-muted">#${it.q.origNum}</span>
+                        <span class="text-[var(--muted-foreground)]">${escapeHtml(getTopic(it.q.topic).shortTitle)}</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-md border font-bold ${badgeCls}">${badgeText}</span>
+                    </div>
+                    <p class="text-sm font-semibold leading-relaxed">${formatRich(it.q.text)}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                      <div class="rounded-xl p-2.5 border ${it.status === 'correct' ? 'soft-success' : it.status === 'wrong' ? 'soft-error' : 'soft-muted'}">
+                        <span class="font-bold">إجابتك: </span>${formatRich(answerText(it.q, it.userVal))}
+                      </div>
+                      <div class="rounded-xl p-2.5 border soft-success">
+                        <span class="font-bold">الصحيح: </span>${formatRich(answerText(it.q, it.q.answer))}
+                      </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${formatRich(it.q.explanation)}</p>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: SUMMARY / CHEAT SHEET + HIGH-LOW CALCULATOR
+    // =========================================================================
+    function computeCalc() {
+      const c = state.calc;
+      const dx = c.highX - c.lowX;
+      const dy = c.highY - c.lowY;
+      if (dx === 0) return { error: 'يجب أن يختلف أعلى حجم نشاط عن أدنى حجم نشاط.' };
+      const b = dy / dx;
+      const a = c.highY - b * c.highX;
+      const targetY = a + b * c.targetX;
+      return { dx, dy, b, a, targetY };
+    }
+
+    function renderSummary() {
+      const c = state.calc;
+      const out = computeCalc();
+      const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(4)).toLocaleString('en-US') : '—';
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Key Equations -->
+          <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <h2 class="text-base sm:text-lg font-bold">أهم القوانين والمعادلات (للحفظ والفهم)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              ${[
+                ['معادلة الخط المستقيم للتكاليف', 'ص = أ + ب س  |  Y = a + bX'],
+                ['معدل التغير (المتغيرة للوحدة ب)', '(تكلفة أعلى − تكلفة أدنى) ÷ (نشاط أعلى − نشاط أدنى)'],
+                ['إجمالي التكلفة الثابتة (أ)', 'إجمالي التكلفة − (حجم النشاط × ب)'],
+                ['التكلفة الأولية', 'مواد مباشرة + أجور مباشرة'],
+                ['تكلفة التحويل (التحوير)', 'أجور مباشرة + تكاليف صناعية غير مباشرة'],
+                ['تكلفة الإنتاج التام', 'إجمالي ت. صناعية + تحت التشغيل أول − تحت التشغيل آخر'],
+                ['تكلفة البضاعة المتاحة للبيع', 'تام أول المدة + الإنتاج التام خلال الفترة'],
+                ['تكلفة الإنتاج المباع', 'البضاعة المتاحة للبيع − تام آخر المدة'],
+                ['مجمل الربح (الشاملة)', 'إيراد المبيعات − تكلفة المبيعات الصناعية'],
+                ['هامش المساهمة (المتغيرة)', 'إيراد المبيعات − إجمالي ت. متغيرة (صناعية وتسويقية)']
+              ].map(([title, formula]) => `
+                <div class="card-subtle rounded-xl p-3 space-y-1">
+                  <div class="text-xs font-bold" style="color: var(--primary);">${escapeHtml(title)}</div>
+                  <div class="text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(formula)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Interactive High-Low Calculator -->
+          <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold">حاسبة الحد الأعلى والحد الأدنى التفاعلية</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">جرّب أرقام المسائل (القيم الحالية من سؤال 65–68 في الملف)</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button data-preset-calc="65" class="btn-outline px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">مثال سؤال 65</button>
+                <button data-preset-calc="76" class="btn-outline px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">مثال سؤال 76</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)] block">أعلى نشاط (X)</span>
+                <input id="calcHighX" type="number" value="${c.highX}" class="w-full rounded-xl px-3 py-2 text-sm tabular-nums" dir="ltr" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)] block">أعلى تكلفة (Y)</span>
+                <input id="calcHighY" type="number" value="${c.highY}" class="w-full rounded-xl px-3 py-2 text-sm tabular-nums" dir="ltr" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)] block">أدنى نشاط (X)</span>
+                <input id="calcLowX" type="number" value="${c.lowX}" class="w-full rounded-xl px-3 py-2 text-sm tabular-nums" dir="ltr" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)] block">أدنى تكلفة (Y)</span>
+                <input id="calcLowY" type="number" value="${c.lowY}" class="w-full rounded-xl px-3 py-2 text-sm tabular-nums" dir="ltr" />
+              </label>
+              <label class="space-y-1 col-span-2 sm:col-span-1">
+                <span class="text-[var(--muted-foreground)] block">نشاط مستهدف</span>
+                <input id="calcTargetX" type="number" value="${c.targetX}" class="w-full rounded-xl px-3 py-2 text-sm tabular-nums" dir="ltr" />
+              </label>
+            </div>
+
+            <div id="calcOutput" class="rounded-xl p-3.5 border soft-primary text-xs sm:text-sm space-y-1.5">
+              ${out.error ? `<div style="color: var(--error);">${escapeHtml(out.error)}</div>` : `
+                <div>1) المتغيرة للوحدة <span class="math-inline">b = (${fmt(c.highY)} − ${fmt(c.lowY)}) ÷ (${fmt(c.highX)} − ${fmt(c.lowX)}) = ${fmt(out.dy)} ÷ ${fmt(out.dx)} = ${fmt(out.b)}</span></div>
+                <div>2) التكلفة الثابتة <span class="math-inline">a = ${fmt(c.highY)} − (${fmt(out.b)} × ${fmt(c.highX)}) = ${fmt(out.a)}</span></div>
+                <div>3) المعادلة: <span class="math-inline">Y = ${fmt(out.a)} + ${fmt(out.b)}X</span></div>
+                <div class="font-bold pt-0.5">4) التكلفة المتوقعة عند <span class="math-inline">X = ${fmt(c.targetX)}</span> هي: <span class="math-inline">${fmt(out.targetY)}</span> جنيه</div>
+              `}
+            </div>
+          </section>
+
+          <!-- Comparison 1: Financial vs Cost -->
+          <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base sm:text-lg font-bold">مقارنة: المحاسبة المالية vs محاسبة التكاليف</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[460px]">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="text-right py-2 px-3 font-bold">وجه المقارنة</th>
+                    <th class="text-right py-2 px-3 font-bold">المحاسبة المالية</th>
+                    <th class="text-right py-2 px-3 font-bold">محاسبة التكاليف</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  <tr><td class="py-2 px-3 font-semibold">المستفيد الرئيسي</td><td class="py-2 px-3">أطراف خارجية (مستثمرين، بنوك، ضرائب)</td><td class="py-2 px-3">الإدارة الداخلية للمنشأة</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">الإلزام القانوني</td><td class="py-2 px-3">إلزامية بقوة القانون والمعايير</td><td class="py-2 px-3">اختيارية حسب حاجة الإدارة</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">وحدات القياس</td><td class="py-2 px-3">مالية (نقدية) فقط</td><td class="py-2 px-3">مالية وكمية (عينية) معاً</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">التركيز الزمني</td><td class="py-2 px-3">تاريخي (الماضي)</td><td class="py-2 px-3">تاريخي وتقديري (المستقبل)</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">نطاق التقارير</td><td class="py-2 px-3">إجمالية على مستوى الشركة ككل</td><td class="py-2 px-3">تفصيلية لكل قسم ومنتج ونشاط</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">توقيت التقارير</td><td class="py-2 px-3">دورية (سنوية/ربع سنوية)</td><td class="py-2 px-3">حسب حاجة الإدارة وتوقيتها</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Comparison 2: Absorption vs Variable -->
+          <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base sm:text-lg font-bold">مقارنة: النظرية الإجمالية vs النظرية المتغيرة</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[460px]">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="text-right py-2 px-3 font-bold">وجه المقارنة</th>
+                    <th class="text-right py-2 px-3 font-bold">النظرية الإجمالية (الشاملة)</th>
+                    <th class="text-right py-2 px-3 font-bold">النظرية المتغيرة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  <tr><td class="py-2 px-3 font-semibold">تكلفة المنتج</td><td class="py-2 px-3">جميع التكاليف الصناعية (متغيرة وثابتة)</td><td class="py-2 px-3">التكاليف الصناعية المتغيرة فقط</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">معاملة ت.ص.غ.م الثابتة</td><td class="py-2 px-3">تكلفة منتج (تُحمل على الوحدات)</td><td class="py-2 px-3">تكلفة فترة (تُخصم بالكامل من هامش المساهمة)</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">تقييم مخزون آخر المدة</td><td class="py-2 px-3">أعلى (يشمل نصيب من الثابتة)</td><td class="py-2 px-3">أقل (متغيرة فقط)</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">القبول الدولي والضريبي</td><td class="py-2 px-3">مقبولة للتقارير الخارجية</td><td class="py-2 px-3">غير مقبولة خارجياً (للإدارة الداخلية)</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">الاستخدام الأساسي</td><td class="py-2 px-3">القوائم المالية والمراجعة</td><td class="py-2 px-3">التسعير قصير الأجل ونقطة التعادل</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Profit rule of thumb -->
+          <section class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base sm:text-lg font-bold">قاعدة ذهبية: مقارنة صافي الربح بين النظريتين</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+              <div class="rounded-xl p-3.5 border soft-primary space-y-1">
+                <div class="font-bold">الإنتاج &gt; المبيعات</div>
+                <div class="text-[var(--foreground)]">زيادة في المخزون ← صافي الربح في <strong>الإجمالية أعلى</strong> من المتغيرة.</div>
+              </div>
+              <div class="rounded-xl p-3.5 border soft-success space-y-1">
+                <div class="font-bold">الإنتاج = المبيعات</div>
+                <div class="text-[var(--foreground)]">لا تغير في المخزون ← صافي الربح <strong>متساوٍ</strong> في الطريقتين.</div>
+              </div>
+              <div class="rounded-xl p-3.5 border soft-warning space-y-1">
+                <div class="font-bold">المبيعات &gt; الإنتاج</div>
+                <div class="text-[var(--foreground)]">سحب من المخزون ← صافي الربح في <strong>المتغيرة أعلى</strong> من الإجمالية.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EXAM ACTIONS
+    // =========================================================================
+    function startExam(customPool = null, customLabel = null) {
+      stopExamTimer();
+      const cfg = state.exam.config;
+      let pool = customPool ? customPool.slice() : getExamPool();
+      if (pool.length === 0) {
+        showToast('لا توجد أسئلة متاحة بهذه الإعدادات');
+        return;
+      }
+      if (cfg.shuffleQ) pool = shuffle(pool);
+      const count = customPool ? pool.length : (cfg.count === 'all' ? pool.length : Math.min(cfg.count, pool.length));
+      const chosen = pool.slice(0, count);
+
+      state.exam.questions = chosen.map(q => ({
+        q,
+        optOrder: q.type === 'mcq'
+          ? (cfg.shuffleOpts ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3])
+          : []
+      }));
+      state.exam.answers = {};
+      state.exam.flagged = {};
+      state.exam.current = 0;
+      state.exam.startedAt = Date.now();
+      state.exam.elapsedSec = 0;
+      state.exam.remainingSec = cfg.timerMin * 60;
+      state.exam.showNav = false;
+      state.exam.reviewFilter = 'all';
+      state.exam.phase = 'active';
+      state.exam.scopeLabel = customLabel || buildExamScopeLabel(chosen.length);
+
+      if (cfg.timerMin > 0) {
+        state.exam.timerId = setInterval(() => {
+          state.exam.remainingSec -= 1;
+          const el = document.getElementById('examTimerReadout');
+          if (el) {
+            el.textContent = `⏱ ${formatTime(state.exam.remainingSec)}`;
+            if (state.exam.remainingSec <= 120) {
+              el.className = 'px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold tabular-nums soft-error pulse-warn';
+            }
+          }
+          if (state.exam.remainingSec <= 0) {
+            stopExamTimer();
+            showToast('انتهى وقت الامتحان، تم التسليم تلقائياً');
+            finalizeExam();
+          }
+        }, 1000);
+      }
+      state.view = 'exam';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildExamScopeLabel(n) {
+      const cfg = state.exam.config;
+      if (cfg.source === 'wrong') return `اختبار الأخطاء (${n})`;
+      if (cfg.source === 'bookmarked') return `اختبار المحفوظات (${n})`;
+      if (cfg.topics.length === 1) return `${getTopic(cfg.topics[0]).shortTitle} (${n})`;
+      if (cfg.topics.length === TOPICS.length) return `امتحان شامل (${n})`;
+      return `${cfg.topics.length} موضوعات (${n})`;
+    }
+
+    function confirmFinishExam() {
+      const total = state.exam.questions.length;
+      const answered = Object.keys(state.exam.answers).length;
+      const remaining = total - answered;
+      if (remaining > 0) {
+        openConfirmModal(
+          'تسليم الامتحان الآن؟',
+          `يتبقى ${remaining} سؤال بدون إجابة. هل تريد إنهاء الامتحان وتصحيحه؟`,
+          'تسليم وتصحيح',
+          finalizeExam
+        );
+      } else {
+        finalizeExam();
+      }
+    }
+
+    function finalizeExam() {
+      stopExamTimer();
+      const ex = state.exam;
+      const timeSec = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
+      let correct = 0, wrong = 0, skipped = 0;
+      const topicMap = {};
+
+      const items = ex.questions.map(it => {
+        const q = it.q;
+        if (!topicMap[q.topic]) topicMap[q.topic] = { title: getTopic(q.topic).shortTitle, correct: 0, total: 0 };
+        topicMap[q.topic].total += 1;
+
+        const has = Object.prototype.hasOwnProperty.call(ex.answers, q.id);
+        const userVal = has ? ex.answers[q.id] : undefined;
+        let status = 'skipped';
+        if (!has) {
+          skipped += 1;
+        } else if (userVal === q.answer) {
+          status = 'correct';
+          correct += 1;
+          topicMap[q.topic].correct += 1;
+          state.progress.mastered[q.id] = true;
+          delete state.progress.wrong[q.id];
+        } else {
+          status = 'wrong';
+          wrong += 1;
+          state.progress.wrong[q.id] = true;
+          delete state.progress.mastered[q.id];
+        }
+        return { q, userVal, status };
+      });
+
+      const total = items.length;
+      const scorePct = Math.round((correct / total) * 100);
+      const topicStats = Object.values(topicMap).map(t => ({
+        ...t,
+        pct: Math.round((t.correct / t.total) * 100)
+      }));
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' · ' + now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+      state.progress.history.unshift({
+        date: dateStr,
+        scorePct,
+        correct,
+        total,
+        wrongCount: wrong + skipped,
+        timeSec,
+        scopeLabel: ex.scopeLabel
+      });
+      state.progress.history = state.progress.history.slice(0, 20);
+      saveProgress();
+
+      ex.lastResult = { scorePct, correct, wrong, skipped, total, timeSec, topicStats, items };
+      ex.phase = 'results';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // MAIN RENDER + EVENT BINDING
+    // =========================================================================
+    function render() {
+      updateHeaderBadges();
+      const app = document.getElementById('app');
+      if (state.view === 'home') app.innerHTML = renderHome();
+      else if (state.view === 'study') app.innerHTML = renderStudy();
+      else if (state.view === 'flashcards') app.innerHTML = renderFlashcards();
+      else if (state.view === 'exam') app.innerHTML = renderExam();
+      else if (state.view === 'summary') app.innerHTML = renderSummary();
+      bindViewEvents();
+    }
+
+    function bindViewEvents() {
+      const app = document.getElementById('app');
+
+      // Home actions
+      app.querySelectorAll('[data-action]').forEach(btn => {
+        btn.onclick = () => {
+          const act = btn.dataset.action;
+          if (act === 'go-exam') { state.exam.phase = 'setup'; navigate('exam'); }
+          else if (act === 'go-study') navigate('study');
+          else if (act === 'go-flashcards') { buildFlashcardDeck(); navigate('flashcards'); }
+          else if (act === 'go-summary') navigate('summary');
+          else if (act === 'study-topic') {
+            state.study.topic = btn.dataset.topic;
+            state.study.status = 'all';
+            state.study.type = 'all';
+            navigate('study');
+          }
+          else if (act === 'quiz-topic') {
+            const tId = btn.dataset.topic;
+            state.exam.config.source = 'all';
+            state.exam.config.topics = [tId];
+            state.exam.config.type = 'all';
+            const pool = QUESTIONS.filter(q => q.topic === tId);
+            startExam(pool, `${getTopic(tId).shortTitle} (${pool.length})`);
+          }
+          else if (act === 'retry-wrong') {
+            const pool = QUESTIONS.filter(q => state.progress.wrong[q.id]);
+            if (pool.length) startExam(pool, `اختبار الأخطاء (${pool.length})`);
+          }
+        };
+      });
+
+      const clearBtn = document.getElementById('clearProgressBtn');
+      if (clearBtn) {
+        clearBtn.onclick = () => openConfirmModal(
+          'مسح كل التقدم والسجل؟',
+          'سيتم مسح علامات الإتقان والأخطاء والأسئلة المحفوظة وسجل الامتحانات بالكامل.',
+          'مسح الكل',
+          () => {
+            state.progress = createEmptyProgress();
+            saveProgress();
+            render();
+            showToast('تم مسح التقدم بنجاح');
+          },
+          true
+        );
+      }
+
+      // Study events
+      const studySearch = document.getElementById('studySearch');
+      if (studySearch) {
+        studySearch.oninput = (e) => {
+          state.study.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const inp = document.getElementById('studySearch');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        };
+      }
+      const studyTopic = document.getElementById('studyTopic');
+      if (studyTopic) studyTopic.onchange = (e) => { state.study.topic = e.target.value; render(); };
+      const studyType = document.getElementById('studyType');
+      if (studyType) studyType.onchange = (e) => { state.study.type = e.target.value; render(); };
+      const studyStatus = document.getElementById('studyStatus');
+      if (studyStatus) studyStatus.onchange = (e) => { state.study.status = e.target.value; render(); };
+      const toggleHide = document.getElementById('toggleHideAnswers');
+      if (toggleHide) toggleHide.onclick = () => { state.study.hideAnswers = !state.study.hideAnswers; render(); };
+      const resetFilters = document.getElementById('resetStudyFilters');
+      if (resetFilters) resetFilters.onclick = () => {
+        state.study.topic = 'all'; state.study.type = 'all'; state.study.status = 'all'; state.study.search = '';
+        render();
+      };
+
+      app.querySelectorAll('[data-study-pick]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.studyPick;
+          const q = QUESTIONS.find(x => x.id === id);
+          if (!q) return;
+          const val = q.type === 'tf' ? btn.dataset.val === 'true' : Number(btn.dataset.val);
+          state.study.picks[id] = val;
+          if (val === q.answer) {
+            state.progress.mastered[id] = true;
+            delete state.progress.wrong[id];
+          } else {
+            state.progress.wrong[id] = true;
+            delete state.progress.mastered[id];
+          }
+          saveProgress();
+          render();
+        };
+      });
+      app.querySelectorAll('[data-study-reveal]').forEach(btn => {
+        btn.onclick = () => { state.study.revealed[btn.dataset.studyReveal] = true; render(); };
+      });
+      app.querySelectorAll('[data-study-clear]').forEach(btn => {
+        btn.onclick = () => {
+          delete state.study.picks[btn.dataset.studyClear];
+          delete state.study.revealed[btn.dataset.studyClear];
+          render();
+        };
+      });
+      app.querySelectorAll('[data-toggle-bm]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.toggleBm;
+          if (state.progress.bookmarks[id]) delete state.progress.bookmarks[id];
+          else state.progress.bookmarks[id] = true;
+          saveProgress();
+          render();
+        };
+      });
+      app.querySelectorAll('[data-toggle-master]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.toggleMaster;
+          if (state.progress.mastered[id]) {
+            delete state.progress.mastered[id];
+          } else {
+            state.progress.mastered[id] = true;
+            delete state.progress.wrong[id];
+          }
+          saveProgress();
+          render();
+        };
+      });
+
+      // Flashcards events
+      const fcTopic = document.getElementById('fcTopic');
+      if (fcTopic) fcTopic.onchange = (e) => { state.fc.topic = e.target.value; buildFlashcardDeck(); render(); };
+      const fcType = document.getElementById('fcType');
+      if (fcType) fcType.onchange = (e) => { state.fc.type = e.target.value; buildFlashcardDeck(); render(); };
+      const fcOnlyWrong = document.getElementById('fcOnlyWrong');
+      if (fcOnlyWrong) fcOnlyWrong.onclick = () => { state.fc.onlyWrong = !state.fc.onlyWrong; buildFlashcardDeck(); render(); };
+      const fcShuffle = document.getElementById('fcShuffle');
+      if (fcShuffle) fcShuffle.onclick = () => { buildFlashcardDeck(true); render(); showToast('تم خلط البطاقات'); };
+      const fcCard = document.getElementById('fcCard');
+      if (fcCard) fcCard.onclick = () => { state.fc.flipped = !state.fc.flipped; render(); };
+      const fcPrev = document.getElementById('fcPrev');
+      if (fcPrev) fcPrev.onclick = () => { if (state.fc.index > 0) { state.fc.index--; state.fc.flipped = false; render(); } };
+      const fcNext = document.getElementById('fcNext');
+      if (fcNext) fcNext.onclick = () => { if (state.fc.index < state.fc.deck.length - 1) { state.fc.index++; state.fc.flipped = false; render(); } };
+      const fcKnow = document.getElementById('fcKnowIt');
+      if (fcKnow) fcKnow.onclick = () => {
+        const q = state.fc.deck[state.fc.index];
+        if (!q) return;
+        state.progress.mastered[q.id] = true;
+        delete state.progress.wrong[q.id];
+        saveProgress();
+        if (state.fc.index < state.fc.deck.length - 1) { state.fc.index++; state.fc.flipped = false; }
+        else showToast('أنهيت كل البطاقات في المجموعة!');
+        render();
+      };
+      const fcReview = document.getElementById('fcNeedReview');
+      if (fcReview) fcReview.onclick = () => {
+        const q = state.fc.deck[state.fc.index];
+        if (!q) return;
+        state.progress.wrong[q.id] = true;
+        delete state.progress.mastered[q.id];
+        saveProgress();
+        if (state.fc.index < state.fc.deck.length - 1) { state.fc.index++; state.fc.flipped = false; }
+        else showToast('تم حفظ السؤال في قائمة الأخطاء للمراجعة');
+        render();
+      };
+
+      // Exam Setup events
+      app.querySelectorAll('[data-cfg-source]').forEach(btn => {
+        btn.onclick = () => { state.exam.config.source = btn.dataset.cfgSource; render(); };
+      });
+      app.querySelectorAll('[data-cfg-topic]').forEach(chk => {
+        chk.onchange = () => {
+          const id = chk.dataset.cfgTopic;
+          const topics = state.exam.config.topics;
+          if (chk.checked && !topics.includes(id)) topics.push(id);
+          else if (!chk.checked) state.exam.config.topics = topics.filter(x => x !== id);
+          render();
+        };
+      });
+      const toggleAllTopics = document.getElementById('toggleAllTopics');
+      if (toggleAllTopics) toggleAllTopics.onclick = () => {
+        state.exam.config.topics = state.exam.config.topics.length === TOPICS.length ? [] : TOPICS.map(t => t.id);
+        render();
+      };
+      app.querySelectorAll('[data-cfg-type]').forEach(btn => {
+        btn.onclick = () => { state.exam.config.type = btn.dataset.cfgType; render(); };
+      });
+      app.querySelectorAll('[data-cfg-count]').forEach(btn => {
+        btn.onclick = () => {
+          const v = btn.dataset.cfgCount;
+          state.exam.config.count = v === 'all' ? 'all' : Number(v);
+          render();
+        };
+      });
+      app.querySelectorAll('[data-cfg-timer]').forEach(btn => {
+        btn.onclick = () => { state.exam.config.timerMin = Number(btn.dataset.cfgTimer); render(); };
+      });
+      app.querySelectorAll('[data-cfg-mode]').forEach(btn => {
+        btn.onclick = () => { state.exam.config.mode = btn.dataset.cfgMode; render(); };
+      });
+      const cfgSQ = document.getElementById('cfgShuffleQ');
+      if (cfgSQ) cfgSQ.onchange = (e) => { state.exam.config.shuffleQ = e.target.checked; };
+      const cfgSO = document.getElementById('cfgShuffleOpts');
+      if (cfgSO) cfgSO.onchange = (e) => { state.exam.config.shuffleOpts = e.target.checked; };
+      const startBtn = document.getElementById('startExamBtn');
+      if (startBtn) startBtn.onclick = () => startExam();
+
+      // Exam Active events
+      app.querySelectorAll('[data-exam-pick]').forEach(btn => {
+        btn.onclick = () => {
+          const item = state.exam.questions[state.exam.current];
+          if (!item) return;
+          const q = item.q;
+          const val = q.type === 'tf' ? btn.dataset.examPick === 'true' : Number(btn.dataset.examPick);
+          state.exam.answers[q.id] = val;
+          render();
+        };
+      });
+      const flagBtn = document.getElementById('flagExamQ');
+      if (flagBtn) flagBtn.onclick = () => {
+        const q = state.exam.questions[state.exam.current].q;
+        if (state.exam.flagged[q.id]) delete state.exam.flagged[q.id];
+        else state.exam.flagged[q.id] = true;
+        render();
+      };
+      const navToggle = document.getElementById('toggleExamNav');
+      if (navToggle) navToggle.onclick = () => { state.exam.showNav = !state.exam.showNav; render(); };
+      app.querySelectorAll('[data-exam-jump]').forEach(btn => {
+        btn.onclick = () => { state.exam.current = Number(btn.dataset.examJump); state.exam.showNav = false; render(); };
+      });
+      const exPrev = document.getElementById('examPrev');
+      if (exPrev) exPrev.onclick = () => { if (state.exam.current > 0) { state.exam.current--; render(); } };
+      const exNext = document.getElementById('examNext');
+      if (exNext) exNext.onclick = () => { if (state.exam.current < state.exam.questions.length - 1) { state.exam.current++; render(); } };
+      const finishBtn = document.getElementById('finishExamBtn');
+      if (finishBtn) finishBtn.onclick = confirmFinishExam;
+      const finishBottom = document.getElementById('examSubmitBottom');
+      if (finishBottom) finishBottom.onclick = confirmFinishExam;
+
+      // Exam Results events
+      const resNew = document.getElementById('resNewExam');
+      if (resNew) resNew.onclick = () => { state.exam.phase = 'setup'; render(); };
+      const resRetry = document.getElementById('resRetryWrong');
+      if (resRetry) resRetry.onclick = () => {
+        const pool = state.exam.lastResult.items.filter(i => i.status !== 'correct').map(i => i.q);
+        if (pool.length) startExam(pool, `إعادة أخطاء الامتحان (${pool.length})`);
+      };
+      const resHome = document.getElementById('resGoHome');
+      if (resHome) resHome.onclick = () => { state.exam.phase = 'setup'; navigate('home'); };
+      app.querySelectorAll('[data-res-filter]').forEach(btn => {
+        btn.onclick = () => { state.exam.reviewFilter = btn.dataset.resFilter; render(); };
+      });
+
+      // Summary Calculator events
+      const calcIds = ['calcHighX', 'calcHighY', 'calcLowX', 'calcLowY', 'calcTargetX'];
+      const calcKeys = ['highX', 'highY', 'lowX', 'lowY', 'targetX'];
+      calcIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.oninput = () => {
+            state.calc[calcKeys[i]] = Number(el.value) || 0;
+            const out = computeCalc();
+            const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(4)).toLocaleString('en-US') : '—';
+            const box = document.getElementById('calcOutput');
+            if (box) {
+              box.innerHTML = out.error
+                ? `<div style="color: var(--error);">${escapeHtml(out.error)}</div>`
+                : `
+                  <div>1) المتغيرة للوحدة <span class="math-inline">b = (${fmt(state.calc.highY)} − ${fmt(state.calc.lowY)}) ÷ (${fmt(state.calc.highX)} − ${fmt(state.calc.lowX)}) = ${fmt(out.dy)} ÷ ${fmt(out.dx)} = ${fmt(out.b)}</span></div>
+                  <div>2) التكلفة الثابتة <span class="math-inline">a = ${fmt(state.calc.highY)} − (${fmt(out.b)} × ${fmt(state.calc.highX)}) = ${fmt(out.a)}</span></div>
+                  <div>3) المعادلة: <span class="math-inline">Y = ${fmt(out.a)} + ${fmt(out.b)}X</span></div>
+                  <div class="font-bold pt-0.5">4) التكلفة المتوقعة عند <span class="math-inline">X = ${fmt(state.calc.targetX)}</span> هي: <span class="math-inline">${fmt(out.targetY)}</span> جنيه</div>
+                `;
+            }
+          };
+        }
+      });
+      app.querySelectorAll('[data-preset-calc]').forEach(btn => {
+        btn.onclick = () => {
+          if (btn.dataset.presetCalc === '65') {
+            state.calc = { highX: 5000, highY: 25000, lowX: 1000, lowY: 9000, targetX: 3000 };
+          } else {
+            state.calc = { highX: 800, highY: 6400, lowX: 200, lowY: 2800, targetX: 500 };
+          }
+          render();
+        };
+      });
+    }
+
+    // Global Header & Keyboard Events
+    document.getElementById('brandBtn').onclick = () => navigate('home');
+    document.getElementById('quickWrongBtn').onclick = () => {
+      const pool = QUESTIONS.filter(q => state.progress.wrong[q.id]);
+      if (pool.length) startExam(pool, `اختبار الأخطاء (${pool.length})`);
+    };
+    document.querySelectorAll('#mainNav [data-view]').forEach(btn => {
+      btn.onclick = () => navigate(btn.dataset.view);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('modalRoot').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+
+      if (state.view === 'flashcards' && state.fc.deck.length > 0) {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.fc.flipped = !state.fc.flipped;
+          render();
+        } else if (e.key === 'ArrowLeft') {
+          if (state.fc.index < state.fc.deck.length - 1) { state.fc.index++; state.fc.flipped = false; render(); }
+        } else if (e.key === 'ArrowRight') {
+          if (state.fc.index > 0) { state.fc.index--; state.fc.flipped = false; render(); }
+        }
+      } else if (state.view === 'exam' && state.exam.phase === 'active') {
+        const item = state.exam.questions[state.exam.current];
+        const q = item.q;
+        if (e.key === 'ArrowLeft') {
+          if (state.exam.current < state.exam.questions.length - 1) { state.exam.current++; render(); }
+        } else if (e.key === 'ArrowRight') {
+          if (state.exam.current > 0) { state.exam.current--; render(); }
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          if (state.exam.config.mode === 'practice' && Object.prototype.hasOwnProperty.call(state.exam.answers, q.id)) return;
+          const idx = Number(e.key) - 1;
+          if (q.type === 'tf' && (idx === 0 || idx === 1)) {
+            state.exam.answers[q.id] = idx === 0;
+            render();
+          } else if (q.type === 'mcq' && idx < item.optOrder.length) {
+            state.exam.answers[q.id] = item.optOrder[idx];
+            render();
+          }
+        }
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+<script>
+    (function(){
+      try {
+        const saved = localStorage.getItem("cost_theme");
+        if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+      } catch(e){}
+      const hdr = document.querySelector("header .flex.items-center.gap-2.shrink-0");
+      if (hdr) {
+        const btn = document.createElement("button");
+        btn.className = "btn-outline px-2 py-1.5 rounded-lg text-xs cursor-pointer";
+        btn.title = "تغيير الوضع (فاتح / داكن)";
+        const sync = () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          btn.textContent = isDark ? "☀" : "☾";
+        };
+        btn.onclick = () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          const next = isDark ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("cost_theme", next); } catch(e){}
+          sync();
+        };
+        sync();
+        hdr.prepend(btn);
+      }
+    })();
+  </script>
+</body>
+</html>
